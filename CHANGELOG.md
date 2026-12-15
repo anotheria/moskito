@@ -9,6 +9,12 @@ _Please note that there is a [previous version of the ChangeLog here](https://co
   * About 70 tools covering what the moskito-inspect actions offer: producers, thresholds, accumulators, gauges, dashboards, journeys, tracers, threads, load factors, tags, now running, top producers and system information (configuration, plugins, mbeans, error catchers, kill switch). Tools are annotated as read-only, write or destructive.
   * Every tool accepts an optional `targetSystem` argument (`local`, the name of a configured remote or `host:port`), so an llm can inspect a remote moskito instance through the local one, like the `remoteConnection` parameter of moskito-inspect. The target is chosen per call and does not change the connectivity mode of the web ui. The `list_target_systems` tool returns the known targets.
 * `APILookupUtility.getAPI(Class, RemoteInstance)` returns the local api or a remote stub for an explicit target, without reading or changing the current connectivity mode.
+* New value type `StatValueTypes.DOUBLE_LEVEL`, the double counterpart of `LEVEL`: a double value that is not reset on interval rollover.
+
+**Bug fixes:**
+* The other sampled built-in stats no longer drop to 0 in an interval without a sample (e.g. when the built-in updater is late under load), as was fixed for memory in 5.0.2: thread count, thread states, runtime (start time, uptime), OS (open files, physical memory, total cpu time, processors, process and system cpu load) and mbean attributes keep the last sampled value. Their min/max values (thread count, thread states, open files) start each interval at the last sample and no longer show `Long.MIN_VALUE`/`Long.MAX_VALUE` before the first sample. The per-interval cpu time stays a per-interval amount. See https://github.com/anotheria/moskito/issues/332
+* `GlobalRequestProcessorStats` max time is the peak processing time reported by the container, it was shown as the difference between two samples.
+* `OSStats` max supported open files had the value name `minOpenFiles`, the same name as min open files.
 
 **Notes:**
 * The mcp endpoint is protected by a key, independent of the moskito-inspect authentication: set the environment variable `MOSKITO_MCP_KEY` (or the system property `moskito.mcp.key`), clients send it as `Authorization: Bearer <key>`. Without a configured key the endpoint stays disabled (503) and a warning is logged.

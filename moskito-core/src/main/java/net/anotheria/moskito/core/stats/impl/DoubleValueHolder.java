@@ -54,6 +54,13 @@ public class DoubleValueHolder extends AbstractValueHolder {
     /**
      * {@inheritDoc}
      */
+    /**
+     * Makes the current value the last value without resetting it, for holders that keep their level across intervals.
+     */
+    protected void updateLastValueFromCurrent() {
+        lastValue = currentValue;
+    }
+
     @Override
     public void reset() {
         currentValue = defaultValue;
