@@ -84,19 +84,28 @@ public class MBeanStatsFactory {
 
             final Object mBeanValue = server.getAttribute(mbeanName, attributeName);
 
+            //numeric values can't take a null or non numeric attribute value, a string value stores "null".
+            final Number number = mBeanValue instanceof Number n ? n : null;
+
             switch (value.getType()) {
 
                 case LONG:
                 case LEVEL:
+                    if (number == null)
+                        return false;
                     //int attributes are kept in long values too.
-                    value.setValueAsLong(((Number) mBeanValue).longValue());
+                    value.setValueAsLong(number.longValue());
                     break;
                 case INT:
-                    value.setValueAsInt((Integer) mBeanValue);
+                    if (number == null)
+                        return false;
+                    value.setValueAsInt(number.intValue());
                     break;
                 case DOUBLE:
                 case DOUBLE_LEVEL:
-                    value.setValueAsDouble((Double) mBeanValue);
+                    if (number == null)
+                        return false;
+                    value.setValueAsDouble(number.doubleValue());
                     break;
                 case STRING:
                     value.setValueAsString(mBeanValue == null ? "null" : mBeanValue.toString());
