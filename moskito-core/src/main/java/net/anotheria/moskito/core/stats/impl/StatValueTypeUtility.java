@@ -67,6 +67,7 @@ final class StatValueTypeUtility {
      * Factory instance for double values.
      */
     private static DoubleValueHolderFactory doubleValueHolderFactory = new DoubleValueHolderFactory();
+	private static DoubleLevelValueHolderFactory doubleLevelValueHolderFactory = new DoubleLevelValueHolderFactory();
 
 	/**
 	 * Factory instance for LongDiff values.
@@ -93,6 +94,8 @@ final class StatValueTypeUtility {
 			return levelValueHolderFactory;
 		case DOUBLE:
 		    return doubleValueHolderFactory;
+		case DOUBLE_LEVEL:
+			return doubleLevelValueHolderFactory;
 		case DIFFLONG:
 			return diffLongValueHolderFactory;
 		default:

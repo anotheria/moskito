@@ -3,6 +3,7 @@ package net.anotheria.moskito.core.predefined;
 import net.anotheria.moskito.core.producers.AbstractStats;
 import net.anotheria.moskito.core.stats.Interval;
 import net.anotheria.moskito.core.stats.StatValue;
+import net.anotheria.moskito.core.stats.StatValueTypes;
 import net.anotheria.moskito.core.stats.TimeUnit;
 import net.anotheria.moskito.core.stats.impl.StatValueFactory;
 
@@ -59,18 +60,17 @@ public class ThreadCountStats extends AbstractStats {
 	public ThreadCountStats(Interval[] intervals){
 		super("ThreadCount");
 		
-		Long pattern = Long.valueOf(0);
-		
-		current = StatValueFactory.createStatValue(pattern, "current", intervals);
-		minCurrent = StatValueFactory.createStatValue(pattern, "minCurrent", intervals);
-		minCurrent.setDefaultValueAsInt(Integer.MAX_VALUE);
-		minCurrent.reset();
-		maxCurrent = StatValueFactory.createStatValue(pattern, "maxCurrent", intervals); 
-		maxCurrent.setDefaultValueAsInt(Integer.MIN_VALUE);
-		maxCurrent.reset();
+		//all values are sampled levels, they have to survive an interval without a sample.
+		//the local is captured instead of the field, so the interval listeners don't keep the whole stats object alive.
+		StatValue currentLevel = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "current", intervals);
+		current = currentLevel;
+		//min and max start each interval at the last sampled value.
+		minCurrent = StatValueFactory.createSampledMinStatValue("minCurrent", intervals, currentLevel::getValueAsLong);
+		maxCurrent = StatValueFactory.createSampledMaxStatValue("maxCurrent", intervals, currentLevel::getValueAsLong);
 
-		started = StatValueFactory.createStatValue(pattern, "started", intervals); 
-		daemon = StatValueFactory.createStatValue(pattern, "daemon", intervals);
+		//total number of threads started since the jvm start, not per interval.
+		started = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "started", intervals);
+		daemon = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "daemon", intervals);
 
 		addStatValues(current, minCurrent, maxCurrent, started, daemon);
 
@@ -87,8 +87,9 @@ public class ThreadCountStats extends AbstractStats {
 		started.setValueAsLong(aStarted);
 		daemon.setValueAsLong(aDaemon);
 		
-		minCurrent.setValueIfLesserThanCurrentAsLong(aCurrent);
-		maxCurrent.setValueIfGreaterThanCurrentAsLong(aCurrent);
+		//sampled min/max keep the extreme themselves.
+		minCurrent.setValueAsLong(aCurrent);
+		maxCurrent.setValueAsLong(aCurrent);
 	}
 	
 
