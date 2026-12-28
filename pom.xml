@@ -33,8 +33,8 @@
 		<aspectj-maven-plugin.complianceLevel>17</aspectj-maven-plugin.complianceLevel>
 		<moskito-webui-version>${project.version}</moskito-webui-version>
 		<distributeme.version>4.1.0</distributeme.version>
-		<mcp-sdk.version>2.0.1</mcp-sdk.version>
-		<jackson.version>2.21.7</jackson.version>
+		<mcp-sdk.version>2.2.1</mcp-sdk.version>
+		<jackson.version>2.23.1</jackson.version>
 		<moskitoplugins-version>1.0.0-SNAPSHOT</moskitoplugins-version>
 	</properties>
 
