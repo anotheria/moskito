@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true"
 %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
 %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
@@ -20,14 +20,14 @@
 
         <script type="text/javascript">
             function new_journey(name){
-                var link = "<ano:write name="new_journey_url"/>"+name;
+                var link = "${e:js(new_journey_url)}"+name;
                 window.open(link );
                 //force reload
                 location.href = location.href;
             }
 
             function stop_journey(name){
-                var link = "<ano:write name="stop_journey_url"/>"+name;
+                var link = "${e:js(stop_journey_url)}"+name;
                 window.open(link);
                 //force reload
                 location.href = location.href;
@@ -87,19 +87,19 @@
                     <tbody>
                     <ano:iterate name="journeys" type="net.anotheria.moskito.webui.journey.api.JourneyListItemAO" id="journey" indexId="index">
                         <tr>
-                            <td><mos:deepLink  class="tooltip-bottom" title="Show steps in journey ${journey.name}" href="mskShowJourney?pJourneyName=${journey.name}">${journey.name}</mos:deepLink ></td>
-                            <td>${journey.created}</td>
-                            <td>${journey.lastActivity}</td>
-                            <td>${journey.numberOfCalls}</td>
-                            <td>${journey.active}&nbsp;
-                                <ano:equal name="journey" property="active" value="true">&nbsp;(<a href="#" onclick="stop_journey('${journey.name}')">stop</a>)</ano:equal>
+                            <td><mos:deepLink  class="tooltip-bottom" title="Show steps in journey ${journey.name}" href="mskShowJourney?pJourneyName=${e:url(journey.name)}">${e:html(journey.name)}</mos:deepLink ></td>
+                            <td>${e:html(journey.created)}</td>
+                            <td>${e:html(journey.lastActivity)}</td>
+                            <td>${e:html(journey.numberOfCalls)}</td>
+                            <td>${e:html(journey.active)}&nbsp;
+                                <ano:equal name="journey" property="active" value="true">&nbsp;(<a href="#" onclick="stop_journey('${e:js(journey.name)}')">stop</a>)</ano:equal>
                             </td>
 
                             <td>
-                                <mos:deepLink  class="action-icon delete-icon tooltip-bottom" title="" data-original-title="Delete ${journey.name}" href="mskDeleteJourney?pJourneyName=${journey.name}"><i class="fa fa-ban"></i></mos:deepLink >
-                                <mos:deepLink  class="action-icon show-icon tooltip-bottom" title="" data-original-title="Show steps in journey ${journey.name}"  href="mskShowJourney?pJourneyName=${journey.name}"><i class="fa fa-search"></i></mos:deepLink >
-                                <mos:deepLink  class="action-icon show-icon tooltip-bottom" title="" data-original-title="Analyze journey by method ${journey.name}"  href="mskAnalyzeJourneyByMethod?pJourneyName=${journey.name}"><i class="fa fa-search-plus"></i></mos:deepLink >
-                                <mos:deepLink  class="action-icon show-icon tooltip-bottom" title="" data-original-title="Analyze journey ${journey.name}"  href="mskAnalyzeJourney?pJourneyName=${journey.name}"><i class="fa fa-search-plus"></i></mos:deepLink >
+                                <mos:deepLink  class="action-icon delete-icon tooltip-bottom" title="" data-original-title="Delete ${journey.name}" href="mskDeleteJourney?pJourneyName=${e:url(journey.name)}"><i class="fa fa-ban"></i></mos:deepLink >
+                                <mos:deepLink  class="action-icon show-icon tooltip-bottom" title="" data-original-title="Show steps in journey ${journey.name}"  href="mskShowJourney?pJourneyName=${e:url(journey.name)}"><i class="fa fa-search"></i></mos:deepLink >
+                                <mos:deepLink  class="action-icon show-icon tooltip-bottom" title="" data-original-title="Analyze journey by method ${journey.name}"  href="mskAnalyzeJourneyByMethod?pJourneyName=${e:url(journey.name)}"><i class="fa fa-search-plus"></i></mos:deepLink >
+                                <mos:deepLink  class="action-icon show-icon tooltip-bottom" title="" data-original-title="Analyze journey ${journey.name}"  href="mskAnalyzeJourney?pJourneyName=${e:url(journey.name)}"><i class="fa fa-search-plus"></i></mos:deepLink >
 
                             </td>
 

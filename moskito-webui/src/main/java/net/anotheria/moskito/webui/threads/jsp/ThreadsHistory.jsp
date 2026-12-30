@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"%>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"%>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"%>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -23,7 +23,7 @@
                     <dt>Thread History</dt>
                     <dd><input type="checkbox" class="js-switch" <ano:equal name="active" value="true">checked</ano:equal> /></dd>
                     <dt>Thread History size is</dt>
-                    <dd>${listsize}</dd>
+                    <dd>${e:html(listsize)}</dd>
                 </dl>
             </div>
         </div>
@@ -63,10 +63,10 @@
                         <tbody>
                         <ano:iterate name="history" type="net.anotheria.moskito.core.util.threadhistory.ThreadHistoryEvent" id="item">
                             <tr>
-                                <td>${item.niceTimestamp}</td>
-                                <td>${item.operation}</td>
-                                <td>${item.threadId}</td>
-                                <td>${item.threadName}</td>
+                                <td>${e:html(item.niceTimestamp)}</td>
+                                <td>${e:html(item.operation)}</td>
+                                <td>${e:html(item.threadId)}</td>
+                                <td>${e:html(item.threadName)}</td>
                             </tr>
                         </ano:iterate>
                         </tbody>

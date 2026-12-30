@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 <!DOCTYPE html>
@@ -38,16 +38,16 @@
                     <ano:iterate name="catchers" type="net.anotheria.moskito.webui.shared.api.ErrorCatcherAO" id="catcher">
                         <tr>
                             <ano:equal name="catcher" property="inspectable" value="true">
-                                <td><mos:deepLink  href="mskError?name=${catcher.name}&type=${catcher.type}">${catcher.name}</mos:deepLink ></td>
+                                <td><mos:deepLink  href="mskError?name=${e:url(catcher.name)}&type=${e:url(catcher.type)}">${e:html(catcher.name)}</mos:deepLink ></td>
                             </ano:equal>
                             <ano:notEqual name="catcher" property="inspectable" value="true">
-                                <td>${catcher.name}</td>
+                                <td>${e:html(catcher.name)}</td>
                             </ano:notEqual>
-                            <td>${catcher.count}</td>
-                            <td>${catcher.type}</td>
-                            <td>${catcher.target}</td>
-                            <td>${catcher.configurationParameter}</td>
-                            <td>${catcher.inspectable}</td>
+                            <td>${e:html(catcher.count)}</td>
+                            <td>${e:html(catcher.type)}</td>
+                            <td>${e:html(catcher.target)}</td>
+                            <td>${e:html(catcher.configurationParameter)}</td>
+                            <td>${e:html(catcher.inspectable)}</td>
                         </tr>
                     </ano:iterate>
                     </tbody>

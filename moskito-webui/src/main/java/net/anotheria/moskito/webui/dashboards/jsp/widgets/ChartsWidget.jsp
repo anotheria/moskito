@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true" %>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano" %>
 
 <script type="text/javascript">
@@ -14,11 +14,11 @@
     ]);
     multipleGraphNames.push([
         <ano:iterate name="singleChart" property="names" id="lineName" indexId="i">
-        <ano:notEqual name="i" value="0">,</ano:notEqual>'<ano:write name="lineName"/>'
+        <ano:notEqual name="i" value="0">,</ano:notEqual>'${e:js(lineName)}'
         </ano:iterate>
     ]);
     multipleGraphColors.push(
-        <ano:write name="singleChart" property="accumulatorsColorsDataJSON"/>
+        ${e:json(singleChart.accumulatorsColorsDataJSON)}
     );
     </ano:iterate>
 
@@ -39,7 +39,7 @@
 
             <ano:present name="thresholdGraphColors">
                 <ano:iterate name="thresholdGraphColors" type="net.anotheria.moskito.webui.util.ThresholdGraphColor" id="thresholdGraphColor">
-                    colors["<ano:write name="thresholdGraphColor" property="status"/>"] = "<ano:write name="thresholdGraphColor" property="color"/>";
+                    colors["${e:js(thresholdGraphColor.status)}"] = "${e:js(thresholdGraphColor.color)}";
                 </ano:iterate>
             </ano:present>
 
@@ -61,9 +61,9 @@
             <div class="col-lg-6 col-md-12">
                 <div class="box">
                     <div class="box-title">
-                        <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse_chart${index}"><i class="fa fa-caret-down"></i></a>
+                        <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse_chart${e:html(index)}"><i class="fa fa-caret-down"></i></a>
                         <h3 class="pull-left chart-header">
-                                ${chart.caption}
+                                ${e:html(chart.caption)}
                         </h3>
 
                         <div class="box-right-nav dropdown">
@@ -71,15 +71,15 @@
                             <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dLabel">
                                 <li><a href="" onclick="saveSvgAsPng(event, ${index}+countGauges())">Screenshot</a></li>
                                 <ano:iF test="${chart.dashboardsToAdd != ''}">
-                                    <li><a onclick="addChart('${chart.chartNames}','${chart.dashboardsToAdd}')">Add to Dashboard</a></li>
+                                    <li><a onclick="addChart('${e:js(chart.chartNames)}','${e:js(chart.dashboardsToAdd)}')">Add to Dashboard</a></li>
                                 </ano:iF>
-                                <li><a onclick="removeChart('${chart.chartNames}', '${requestScope.selectedDashboard}')">Remove</a></li>
+                                <li><a onclick="removeChart('${e:js(chart.chartNames)}', '${e:js(requestScope.selectedDashboard)}')">Remove</a></li>
                             </ul>
                         </div>
                         <div class="locked-text">Click a line to lock</div>
                     </div>
-                    <div id="collapse_chart${index}" class="box-content accordion-body collapse in">
-                        <div class="paddner"><div id="chart_div${index}" class="accumulator-chart"></div></div>
+                    <div id="collapse_chart${e:html(index)}" class="box-content accordion-body collapse in">
+                        <div class="paddner"><div id="chart_div${e:html(index)}" class="accumulator-chart"></div></div>
                     </div>
                 </div>
             </div>

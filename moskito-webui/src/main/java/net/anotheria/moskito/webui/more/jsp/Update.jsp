@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -19,9 +19,9 @@
                 <div class="paddner">
                     <dl class="dl-horizontal">
                         <dt>Your version:</dt>
-                        <dd><ano:write name="moskito_maven_version"/></dd>
+                        <dd><ano:write name="moskito_maven_version" filter="true"/></dd>
                         <dt>Central version:</dt>
-                        <dd><ano:write name="version"/> from <ano:write name="versionTimestamp"/></dd>
+                        <dd><ano:write name="version" filter="true"/> from <ano:write name="versionTimestamp" filter="true"/></dd>
                     </dl>
                 </div>
             </div>

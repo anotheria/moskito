@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -26,7 +26,7 @@
             <div class="box-title">
                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse2"><i class="fa fa-caret-down"></i></a>
                 <h3 class="pull-left">
-                    Libs (${beansCount})
+                    Libs (${e:html(beansCount)})
                 </h3>
             </div>
             <div id="collapse2" class="box-content accordion-body collapse in">
@@ -43,11 +43,11 @@
                     <tbody>
                     <ano:iterate name="beans" type="net.anotheria.moskito.webui.shared.api.LibAO" id="bean">
                         <tr>
-                            <td>${bean.name}</td>
-                            <td>${bean.group}</td>
-                            <td>${bean.artifact}</td>
-                            <td>${bean.version}</td>
-                            <td>${bean.timestamp}</td>
+                            <td>${e:html(bean.name)}</td>
+                            <td>${e:html(bean.group)}</td>
+                            <td>${e:html(bean.artifact)}</td>
+                            <td>${e:html(bean.version)}</td>
+                            <td>${e:html(bean.timestamp)}</td>
                         </tr>
                     </ano:iterate>
 

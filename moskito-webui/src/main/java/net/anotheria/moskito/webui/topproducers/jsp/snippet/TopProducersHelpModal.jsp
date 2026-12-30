@@ -8,7 +8,7 @@
     function showTopProducersHelpModal(rankingCategory){
         var $dialog = $($('#topproducers_help_template')[0]);
         if(!$dialog) return;
-        $dialog.find('.modal-title').html('Top Producers: ' + rankingCategory);
+        $dialog.find('.modal-title').text('Top Producers: ' + rankingCategory);
         $dialog.find('.topproducers-help-category').hide();
         $dialog.find('.topproducers-help-category[data-category="' + rankingCategory + '"]').show();
         $dialog.modal('show');

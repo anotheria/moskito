@@ -11,7 +11,7 @@
     function populateAndShowModal(data, producerName){
         var $dialogTpl = $($('#help_template')[0]);
         if(!$dialogTpl) return;
-        $dialogTpl.find('.modal-title').html(producerName);
+        $dialogTpl.find('.modal-title').text(producerName);
         var $dialogTplBody = $($dialogTpl.find('.modal-body')[0]);
         var $box = $($dialogTplBody.find('.box')[0]);
         $dialogTplBody.empty();

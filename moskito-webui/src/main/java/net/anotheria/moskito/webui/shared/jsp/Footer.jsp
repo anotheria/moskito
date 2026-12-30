@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true"%><%@
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true"%><%@
         taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"%><%@
         page isELIgnored="false" %>
 <footer id="footer" class="navbar-default">
@@ -10,7 +10,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <ano:equal name="config" property="trackUsage" value="true"><img src="//counter.moskito.org/counter/inspect/${applicationScope.moskito_version_string}/${pagename}" class="ipix"> </ano:equal>
+            <ano:equal name="config" property="trackUsage" value="true"><img src="//counter.moskito.org/counter/inspect/${e:html(applicationScope.moskito_version_string)}/${e:html(pagename)}" class="ipix"> </ano:equal>
         </div>
         <ano:iF test="${displayIphoneIcons}">
             <div class="col-md-4">
@@ -107,13 +107,13 @@
             <div class="modal-body">
                 <dl class="dl-horizontal">
                     <dt>App version:</dt>
-                    <dd>${application_maven_version}</dd>
+                    <dd>${e:html(application_maven_version)}</dd>
                     <dt>MoSKito version</dt>
-                    <dd>v ${moskito_version_string}</dd>
+                    <dd>v ${e:html(moskito_version_string)}</dd>
                     <dt>Server:</dt>
-                    <dd>${servername}</dd>
+                    <dd>${e:html(servername)}</dd>
                     <dt>Connection:</dt>
-                    <dd>${connection}</dd>
+                    <dd>${e:html(connection)}</dd>
                 </dl>
             </div>
         </div>
@@ -132,7 +132,7 @@
                 <div class="modal-logo">
                     <img src="../moskito/int/img/logo_blue.png">
                     <span class="logo-text">MoSKito Inspect</span>
-                    <span class="logo-version">v ${moskito_version_string}</span>
+                    <span class="logo-version">v ${e:html(moskito_version_string)}</span>
                 </div>
                 <h4>Don't wait for your customers to tell you that your site is down!</h4>
                 <p>MoSKito Monitoring for Java applications. Complete ecosystem for DevOps. Free & open source.</p>
@@ -210,8 +210,8 @@
 <script src="../moskito/ext/switchery/switchery.min.js" type="text/javascript"></script>
 
 <!-- Debug
- CurrentNaviItem: ${currentNaviItem}, ${currentNaviItem.id}
- CurrentSubNaviItem: ${currentSubNaviItem}, ${currentSubNaviItem.id}
+ CurrentNaviItem: ${e:html(currentNaviItem)}, ${e:html(currentNaviItem.id)}
+ CurrentSubNaviItem: ${e:html(currentSubNaviItem)}, ${e:html(currentSubNaviItem.id)}
 -->
 
 <ano:equal name="currentSubNaviItem" property="id" value="more_config">
@@ -365,7 +365,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
 
             <div class="modal-body">
                 <form id="removeElementFromDashboardAction" action="someAction" method="GET">
-                    <input type="hidden" class="form-control" name="pName" value="${requestScope.selectedDashboard}">
+                    <input type="hidden" class="form-control" name="pName" value="${e:html(requestScope.selectedDashboard)}">
                     <input type="hidden" class="form-control" name="pElement" value="test" id="removeElement">
                     <div class="form-group text-right">
                         <button class="btn btn-danger" type="button" onclick="submit();">Yes</button>
@@ -382,7 +382,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
 <ano:present name="gauges">
     <script language="JavaScript">
         function removeGauge(gaugeForRemovalCaption, gaugeForRemovalName, dashboard){
-            $("#removeElementFromDashboardTitle").html("Remove gauge \"" + gaugeForRemovalCaption + "\" from dashboard \""+dashboard+"\"?");
+            $("#removeElementFromDashboardTitle").text("Remove gauge \"" + gaugeForRemovalCaption + "\" from dashboard \""+dashboard+"\"?");
             $("#removeElementFromDashboardAction").attr("action", "mskDashboardRemoveGauge");
             $("#removeElement").attr("value", gaugeForRemovalName);
             $("#removeElementFromDashboard").modal('show');
@@ -390,7 +390,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
 
         function addGauge(gaugeCaption, gaugeName, dashboardsToAdd){
 
-            $("#selectedElement").html("gauge \"" + gaugeCaption + "\"");
+            $("#selectedElement").text("gauge \"" + gaugeCaption + "\"");
             $("#selectedElementName").attr("value", gaugeName);
             $("#addElementToDashboardAction").attr("action", "mskAddGaugeToDashboard");
 
@@ -402,7 +402,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
                 textToAdd +=
                         "<div class=\"checkbox\"> " +
                         "<label>" +
-                        "<input type=\"checkbox\" " + checked + " name=\"pDashboards\" value=\""+dashboards[i]+"\">" + dashboards[i] +
+                        "<input type=\"checkbox\" " + checked + " name=\"pDashboards\" value=\""+mskEscapeHtml(dashboards[i])+"\">" + mskEscapeHtml(dashboards[i]) +
                         "</label>" +
                         "</div>";
 
@@ -532,14 +532,14 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
 <ano:present name="thresholds">
     <script language="JavaScript">
         function removeTresholds(thresholdName, dashboard) {
-            $("#removeElementFromDashboardTitle").html("Remove threshold \"" + thresholdName + "\" from dashboard \""+dashboard+"\"?");
+            $("#removeElementFromDashboardTitle").text("Remove threshold \"" + thresholdName + "\" from dashboard \""+dashboard+"\"?");
             $("#removeElementFromDashboardAction").attr("action", "mskDashboardRemoveThreshold");
             $("#removeElement").attr("value", thresholdName);
             $("#removeElementFromDashboard").modal('show');
         }
 
         function addTresholds(thresholdName, dashboardsToAdd) {
-            $("#selectedElement").html("threshold \"" + thresholdName + "\"");
+            $("#selectedElement").text("threshold \"" + thresholdName + "\"");
             $("#selectedElementName").attr("value", thresholdName);
             $("#addElementToDashboardAction").attr("action", "mskAddThresholdToDashboard");
 
@@ -551,7 +551,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
                 textToAdd +=
                         "<div class=\"checkbox\"> " +
                         "<label>" +
-                        "<input type=\"checkbox\" "+checked+" name=\"pDashboards\" value=\""+dashboards[i]+"\">" + dashboards[i] +
+                        "<input type=\"checkbox\" "+checked+" name=\"pDashboards\" value=\""+mskEscapeHtml(dashboards[i])+"\">" + mskEscapeHtml(dashboards[i]) +
                         "</label>" +
                         "</div>";
 
@@ -572,7 +572,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
     <script language="JavaScript">
 
         function removeChart(chartCaption, dashboard) {
-            $("#removeElementFromDashboardTitle").html("Remove chart \"" + chartCaption + "\" from dashboard \""+dashboard+"\"?");
+            $("#removeElementFromDashboardTitle").text("Remove chart \"" + chartCaption + "\" from dashboard \""+dashboard+"\"?");
             $("#removeElementFromDashboardAction").attr("action", "mskDashboardRemoveChart");
             $("#removeElement").attr("value", chartCaption);
             $("#removeElementFromDashboard").modal('show');
@@ -580,7 +580,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
 
         function addChart(chartCaption, dashboardsToAdd) {
 
-            $("#selectedElement").html("chart \"" + chartCaption + "\"");
+            $("#selectedElement").text("chart \"" + chartCaption + "\"");
             $("#selectedElementName").attr("value", chartCaption);
             $("#selectedElementCaption").attr("value", chartCaption);
             $("#addElementToDashboardAction").attr("action", "mskAddChartToDashboard");
@@ -593,7 +593,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
                 textToAdd +=
                         "<div class=\"checkbox\"> " +
                         "<label>" +
-                        "<input type=\"checkbox\" "+checked+" name=\"pDashboards\" value=\""+dashboards[i]+"\">" + dashboards[i] +
+                        "<input type=\"checkbox\" "+checked+" name=\"pDashboards\" value=\""+mskEscapeHtml(dashboards[i])+"\">" + mskEscapeHtml(dashboards[i]) +
                         "</label>" +
                         "</div>";
 
@@ -612,14 +612,14 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
 <ano:present name="decorators">
     <script language="JavaScript">
         function removeProducer(producerId, dashboard) {
-            $("#removeElementFromDashboardTitle").html("Remove producer \"" + producerId + "\" from dashboard \""+dashboard+"\"?");
+            $("#removeElementFromDashboardTitle").text("Remove producer \"" + producerId + "\" from dashboard \""+dashboard+"\"?");
             $("#removeElementFromDashboardAction").attr("action", "mskDashboardRemoveProducer");
             $("#removeElement").attr("value", producerId);
             $("#removeElementFromDashboard").modal('show');
         }
 
         function addProducer(producerId, dashboard) {
-            $("#selectedElement").html("producer \"" + producerId + "\"");
+            $("#selectedElement").text("producer \"" + producerId + "\"");
             $("#selectedElementName").attr("value", producerId);
             $("#addElementToDashboardAction").attr("action", "mskAddProducerToDashboard");
 
@@ -631,7 +631,7 @@ olark.identify('7961-404-10-9387');/*]]>*/</script><noscript><a href="https://ww
                 textToAdd +=
                     "<div class=\"checkbox\"> " +
                     "<label>" +
-                    "<input type=\"checkbox\" "+checked+" name=\"pDashboards\" value=\""+dashboards[i]+"\">" + dashboards[i] +
+                    "<input type=\"checkbox\" "+checked+" name=\"pDashboards\" value=\""+mskEscapeHtml(dashboards[i])+"\">" + mskEscapeHtml(dashboards[i]) +
                     "</label>" +
                     "</div>";
 

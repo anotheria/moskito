@@ -4,6 +4,9 @@ _Please note that there is a [previous version of the ChangeLog here](https://co
 
 ## 5.1.0 - unreleased
 
+**Security:**
+* moskito-inspect now escapes all values it writes into its pages (HTML, JavaScript, JSON, XML and URLs). Producer, stat, accumulator and threshold names can come from request data, e.g. through the default `GenericMonitoringFilter`, and were written unescaped. New EL functions `e:html`, `e:js`, `e:json` and `e:url` (taglib `http://www.moskito.org/inspect/escape`) are available for custom pages.
+
 **New features:**
 * New module `moskito-inspect-mcp`: exposes the moskito-inspect apis as [Model Context Protocol](https://modelcontextprotocol.io) tools over http, built on the official MCP java sdk (`io.modelcontextprotocol.sdk` 2.0.1, stateless streamable-http transport). Add the module as dependency and the endpoint is available under `/moskito-inspect-mcp`.
   * About 70 tools covering what the moskito-inspect actions offer: producers, thresholds, accumulators, gauges, dashboards, journeys, tracers, threads, load factors, tags, now running, top producers and system information (configuration, plugins, mbeans, error catchers, kill switch). Tools are annotated as read-only, write or destructive.

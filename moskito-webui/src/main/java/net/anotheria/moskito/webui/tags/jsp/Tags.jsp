@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 
@@ -21,24 +21,24 @@
                 <ano:iterate name="tags" type="net.anotheria.moskito.webui.tags.bean.TagBean" id="tag" indexId="index">
                     <div class="card-box">
                         <div class="panel panel-default card-item">
-                            <div class="panel-heading card-header card-color-${tag.type.name}">
-                                <i class="fa fa-tag card-tag-icon"></i>${tag.name}
+                            <div class="panel-heading card-header card-color-${e:html(tag.type.name)}">
+                                <i class="fa fa-tag card-tag-icon"></i>${e:html(tag.name)}
                             </div>
                             <div class="panel-body card-body wordwrap">
-                                <p><strong>Type: </strong>${tag.type.name}</p>
-                                <p><strong>Source: </strong>${tag.source}</p>
+                                <p><strong>Type: </strong>${e:html(tag.type.name)}</p>
+                                <p><strong>Source: </strong>${e:html(tag.source)}</p>
                             </div>
-                            <div id="tag-${index}-values" class="collapse-section collapse">
+                            <div id="tag-${e:html(index)}-values" class="collapse-section collapse">
                                 <ano:iterate name="tag" property="lastValues" id="value">
-                                    <div class="card-section text-muted">${value}</div>
+                                    <div class="card-section text-muted">${e:html(value)}</div>
                                 </ano:iterate>
                             </div>
-                            <a href="#tag-${index}-values" class="collapse-toggle collapsed" role="button" data-toggle="collapse" aria-expanded="false" aria-controls="tag-${index}-values">
+                            <a href="#tag-${e:html(index)}-values" class="collapse-toggle collapsed" role="button" data-toggle="collapse" aria-expanded="false" aria-controls="tag-${e:html(index)}-values">
                                 <div class="panel-footer card-footer">
                                     <i class="fa fa-chevron-down"></i>
                                 </div>
                             </a>
-                            <div class="card-footer-line card-color-${tag.type.name}"></div>
+                            <div class="card-footer-line card-color-${e:html(tag.type.name)}"></div>
                         </div>
                     </div>
                 </ano:iterate>

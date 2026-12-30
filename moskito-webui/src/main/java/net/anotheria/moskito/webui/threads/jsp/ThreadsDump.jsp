@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"%>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"%>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"%>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -13,7 +13,7 @@
             <div class="box-title">
                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse1"><i class="fa fa-caret-down"></i></a>
                 <h3 class="pull-left">
-                    Threads (${infosCount})
+                    Threads (${e:html(infosCount)})
                 </h3>
                 <div class="box-right-nav">
                     <a href="" class="tooltip-bottom" title="Help"><i class="fa fa-info-circle"></i></a>
@@ -40,24 +40,24 @@
                     <tbody>
                     <ano:iterate name="infos" type="net.anotheria.moskito.webui.threads.api.ThreadInfoAO" id="info">
                         <tr>
-                            <td>${info.threadId}</td>
-                            <td>${info.threadName}</td>
-                            <td><ano:write name="info" property="threadState"/></td>
+                            <td>${e:html(info.threadId)}</td>
+                            <td>${e:html(info.threadName)}</td>
+                            <td><ano:write name="info" property="threadState" filter="true"/></td>
                             <td align="center"><ano:equal name="info" property="inNative" value="true">X</ano:equal></td>
                             <td align="center"><ano:equal name="info" property="suspended" value="true">X</ano:equal></td>
-                            <td>${info.lockName}</td>
-                            <td>${info.lockOwnerId}</td>
-                            <td>${info.lockOwnerName}</td>
-                            <td>${info.blockedCount}</td>
-                            <td>${info.blockedTime}</td>
-                            <td>${info.waitedCount}</td>
-                            <td>${info.waitedTime}</td>
+                            <td>${e:html(info.lockName)}</td>
+                            <td>${e:html(info.lockOwnerId)}</td>
+                            <td>${e:html(info.lockOwnerName)}</td>
+                            <td>${e:html(info.blockedCount)}</td>
+                            <td>${e:html(info.blockedTime)}</td>
+                            <td>${e:html(info.waitedCount)}</td>
+                            <td>${e:html(info.waitedTime)}</td>
                         </tr>
                         <tr class="dump-list">
                             <td colspan="11">
                                 <ul>
                                     <ano:iterate name="info" property="stackTrace" id="traceElement" type="java.lang.StackTraceElement">
-                                        <li>${traceElement}</li>
+                                        <li>${e:html(traceElement)}</li>
                                     </ano:iterate>
                                 </ul>
                             </td>

@@ -1,3 +1,16 @@
+/**
+ * HTML-escapes a value before it is concatenated into markup. Names shown in MoSKito Inspect
+ * (producers, stats, dashboards, accumulators ...) can originate from monitored request data.
+ */
+function mskEscapeHtml(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 $(window).scroll(function(){
     if ( $(this).scrollTop() > 1){
         $('body').addClass("scroll");

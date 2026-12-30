@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true" %>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 <!DOCTYPE html>
@@ -19,7 +19,7 @@
     <ano:present name="infoMessage">
         <div class="alert alert-success alert-dismissable">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            ${requestScope.infoMessage}
+            ${e:html(requestScope.infoMessage)}
         </div>
     </ano:present>
 
@@ -53,7 +53,7 @@
             <div class="modal-body">
                 <label>Please type new Dashboard name</label>
                 <form name="CreateDashboard" action="mskCreateDashboard" method="GET">
-                    <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
+                    <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
                     <div class="form-group">
                         <input type="text" class="form-control" name="pName" placeholder="Name">
                     </div>
@@ -72,12 +72,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h4 class="modal-title">Delete Dashboard "${requestScope.selectedDashboard}" ? </h4>
+                <h4 class="modal-title">Delete Dashboard "${e:html(requestScope.selectedDashboard)}" ? </h4>
             </div>
             <div class="modal-footer">
                 <form name="CreateDashboard" action="mskDeleteDashboard" method="GET">
-                    <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
-                    <input type="hidden" class="form-control" name="pName" value="${requestScope.selectedDashboard}">
+                    <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
+                    <input type="hidden" class="form-control" name="pName" value="${e:html(requestScope.selectedDashboard)}">
                     <div class="text-center">
                         <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
                         <button class="btn btn-danger" type="button" onclick="submit();">Delete</button>
@@ -92,7 +92,7 @@
 
 <script type="text/javascript">
     (function (dashboard, $) {
-        dashboard.restApiUrl = '${dashboardRestApiUrl}';
+        dashboard.restApiUrl = '${e:js(dashboardRestApiUrl)}';
         dashboard.refreshInterval = ${dashboardRefreshRate};
 
         dashboard.init = function () {
