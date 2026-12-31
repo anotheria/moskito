@@ -30,6 +30,11 @@ public class WebUIConfig {
 	private AuthConfig authentication = new AuthConfig();
 
 	/**
+	 * Cross-site request forgery protection of state-changing actions.
+	 */
+	private CsrfConfig csrfProtection = new CsrfConfig();
+
+	/**
 	 * List of remote instances. Remote instances are only active if mode is remote.
 	 */
 	private RemoteInstance[] remotes = new RemoteInstance[0];
@@ -134,6 +139,14 @@ public class WebUIConfig {
 
 	public void setAuthentication(AuthConfig authentication) {
 		this.authentication = authentication;
+	}
+
+	public CsrfConfig getCsrfProtection() {
+		return csrfProtection;
+	}
+
+	public void setCsrfProtection(CsrfConfig csrfProtection) {
+		this.csrfProtection = csrfProtection;
 	}
 
 	public boolean isBetaMode() {

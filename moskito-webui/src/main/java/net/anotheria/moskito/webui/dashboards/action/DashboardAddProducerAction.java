@@ -1,5 +1,6 @@
 package net.anotheria.moskito.webui.dashboards.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.util.StringUtils;
@@ -10,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * @author strel
  */
-public class DashboardAddProducerAction extends BaseDashboardAction {
+public class DashboardAddProducerAction extends BaseDashboardAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping mapping, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		String producerName = request.getParameter("pName");

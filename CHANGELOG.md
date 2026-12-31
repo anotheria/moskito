@@ -6,6 +6,9 @@ _Please note that there is a [previous version of the ChangeLog here](https://co
 
 **Security:**
 * moskito-inspect now escapes all values it writes into its pages (HTML, JavaScript, JSON, XML and URLs). Producer, stat, accumulator and threshold names can come from request data, e.g. through the default `GenericMonitoringFilter`, and were written unescaped. New EL functions `e:html`, `e:js`, `e:json` and `e:url` (taglib `http://www.moskito.org/inspect/escape`) are available for custom pages.
+* moskito-inspect refuses cross-site requests to actions that change state (kill switches, thresholds, accumulators, dashboards, tracers, remotes, plugins, logging, thread history and so on). Before, any website a logged-in Inspect user visited could trigger them with a simple link, also behind HTTP Basic authentication. Requests are judged by the `Sec-Fetch-Site`, `Origin` and `Referer` headers browsers send. A `remoteConnection` deep link from another site no longer switches the connection.
+  * Configure it in `moskito-inspect.json` as `"@csrfProtection": {"mode": "LENIENT", "@trustedOrigins": []}`. `LENIENT` (default) allows requests without any of these headers, so scripts and curl keep working. `STRICT` refuses them too; scripts then send `Sec-Fetch-Site: same-origin`. `OFF` disables the check. `trustedOrigins` lists other origins (e.g. `https://portal.example.com`) that may call Inspect actions.
+  * Plugin actions that change state should implement `net.anotheria.moskito.webui.shared.csrf.StateChangingAction`.
 
 **New features:**
 * New module `moskito-inspect-mcp`: exposes the moskito-inspect apis as [Model Context Protocol](https://modelcontextprotocol.io) tools over http, built on the official MCP java sdk (`io.modelcontextprotocol.sdk` 2.0.1, stateless streamable-http transport). Add the module as dependency and the endpoint is available under `/moskito-inspect-mcp`.

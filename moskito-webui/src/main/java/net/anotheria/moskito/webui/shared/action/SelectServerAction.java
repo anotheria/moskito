@@ -3,6 +3,8 @@ package net.anotheria.moskito.webui.shared.action;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.moskito.webui.shared.bean.NaviItem;
+import net.anotheria.moskito.webui.shared.csrf.CsrfGuard;
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.moskito.webui.util.APILookupUtility;
 import net.anotheria.moskito.webui.util.ConnectivityMode;
 import net.anotheria.moskito.webui.util.RemoteInstance;
@@ -17,7 +19,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author lrosenberg
  * @since 24.03.14 00:33
  */
-public class SelectServerAction extends BaseMoskitoUIAction{
+public class SelectServerAction extends BaseMoskitoUIAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res) throws Exception {
 
@@ -38,6 +40,7 @@ public class SelectServerAction extends BaseMoskitoUIAction{
 
 	@Override
 	public void preProcess(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res) throws Exception {
+		CsrfGuard.checkAction(this, req, res);
 		//only do basic stuff.
 		prepareBasics(req);
 	}

@@ -1,5 +1,6 @@
 package net.anotheria.moskito.webui.more.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.maf.json.JSONResponse;
 import net.anotheria.moskito.core.config.KillSwitchConfiguration;
@@ -13,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * This action allows to change SwitchKill setting values.
  */
-public class SwitchKillSettingAction extends BaseAJAXMoskitoUIAction {
+public class SwitchKillSettingAction extends BaseAJAXMoskitoUIAction implements StateChangingAction {
 
 	@Override
 	protected void invokeExecute(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res, JSONResponse jsonResponse) throws Exception {

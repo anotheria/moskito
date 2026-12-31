@@ -1,5 +1,6 @@
 package net.anotheria.moskito.webui.producers.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.moskito.webui.shared.action.BaseMoskitoUIAction;
@@ -15,7 +16,7 @@ import java.net.URLEncoder;
  * @author lrosenberg
  * @since 2019-08-20 12:02
  */
-public class DisableSourceMonitoringAction extends BaseMoskitoUIAction {
+public class DisableSourceMonitoringAction extends BaseMoskitoUIAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping actionMapping,  HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws Exception {
 		String producerId = getProducerIdParameter(httpServletRequest);
