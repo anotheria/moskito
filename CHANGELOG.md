@@ -10,6 +10,7 @@ _Please note that there is a [previous version of the ChangeLog here](https://co
   * Configure it in `moskito-inspect.json` as `"@csrfProtection": {"mode": "LENIENT", "@trustedOrigins": []}`. `LENIENT` (default) allows requests without any of these headers, so scripts and curl keep working. `STRICT` refuses them too; scripts then send `Sec-Fetch-Site: same-origin`. `OFF` disables the check. `trustedOrigins` lists other origins (e.g. `https://portal.example.com`) that may call Inspect actions.
   * Plugin actions that change state should implement `net.anotheria.moskito.webui.shared.csrf.StateChangingAction`.
 * The `@authentication` section of `moskito-inspect.json` was ignored, so the built-in moskito-inspect login could not be enabled: `"authenticationEnabled": true` had no effect and Inspect stayed open. It is read now. **Check this section before updating:** if it says `"authenticationEnabled": true`, Inspect will ask for a login after the update, with the `credentials` configured there. Change the template's sample credentials (`moskito-user` / `123`) and `encryptionKey` if you copied them.
+* The moskito-inspect login cookie `mskAuthorization` is `HttpOnly` now, and `Secure` when the request came over HTTPS. See https://github.com/anotheria/moskito/pull/339
 
 **New features:**
 * New module `moskito-inspect-mcp`: exposes the moskito-inspect apis as [Model Context Protocol](https://modelcontextprotocol.io) tools over http, built on the official MCP java sdk (`io.modelcontextprotocol.sdk` 2.2.1, stateless streamable-http transport). Add the module as dependency and the endpoint is available under `/moskito-inspect-mcp`.
@@ -22,6 +23,7 @@ _Please note that there is a [previous version of the ChangeLog here](https://co
 * The other sampled built-in stats no longer drop to 0 in an interval without a sample (e.g. when the built-in updater is late under load), as was fixed for memory in 5.0.2: thread count, thread states, runtime (start time, uptime), OS (open files, physical memory, total cpu time, processors, process and system cpu load) and mbean attributes keep the last sampled value. Their min/max values (thread count, thread states, open files) start each interval at the last sample and no longer show `Long.MIN_VALUE`/`Long.MAX_VALUE` before the first sample. The per-interval cpu time stays a per-interval amount. See https://github.com/anotheria/moskito/issues/332
 * `GlobalRequestProcessorStats` max time is the peak processing time reported by the container, it was shown as the difference between two samples.
 * `OSStats` max supported open files had the value name `minOpenFiles`, the same name as min open files.
+* `EntryPointRepository.getNowRunningCount()` no longer overflows `int` while adding up the running requests. See https://github.com/anotheria/moskito/pull/339
 
 **Notes:**
 * The mcp endpoint is protected by a key, independent of the moskito-inspect authentication: set the environment variable `MOSKITO_MCP_KEY` (or the system property `moskito.mcp.key`), clients send it as `Authorization: Bearer <key>`. Without a configured key the endpoint stays disabled (503) and a warning is logged.
