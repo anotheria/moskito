@@ -45,6 +45,8 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "jakarta.servlet.jsp:jakarta.servlet.jsp-api"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "jakarta.enterprise:jakarta.enterprise.cdi-api"
+        update-types: ["version-update:semver-major"]
     # Jackson: stay on the LTS minor line (2.21, as the MCP java sdk does); only
     # patch releases are proposed, moving to the next LTS line is done by hand.
       - dependency-name: "com.fasterxml.jackson:jackson-bom"
