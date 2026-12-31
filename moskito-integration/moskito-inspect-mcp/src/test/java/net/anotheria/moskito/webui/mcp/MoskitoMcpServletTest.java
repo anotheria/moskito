@@ -154,7 +154,10 @@ class MoskitoMcpServletTest {
 		when(request.getRequestURI()).thenReturn(MoskitoMcpServlet.DEFAULT_ENDPOINT);
 		when(request.getContentLengthLong()).thenReturn((long) bytes.length);
 		when(request.getHeader("Accept")).thenReturn("application/json, text/event-stream");
-		when(request.getHeaderNames()).thenReturn(Collections.enumeration(List.of("Accept")));
+		when(request.getContentType()).thenReturn("application/json");
+		when(request.getHeader("Content-Type")).thenReturn("application/json");
+		when(request.getHeaderNames()).thenReturn(Collections.enumeration(List.of("Accept", "Content-Type")));
+		when(request.getHeaders("Content-Type")).thenReturn(Collections.enumeration(List.of("application/json")));
 		when(request.getHeaders("Accept")).thenReturn(Collections.enumeration(List.of("application/json, text/event-stream")));
 		when(request.getInputStream()).thenReturn(servletInput);
 		when(request.getCharacterEncoding()).thenReturn("UTF-8");
