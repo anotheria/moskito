@@ -1,5 +1,6 @@
 package net.anotheria.moskito.webui.shared.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.moskito.webui.shared.bean.NaviItem;
@@ -13,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author another
  *
  */
-public class ForceIntervalUpdateAction extends BaseMoskitoUIAction{
+public class ForceIntervalUpdateAction extends BaseMoskitoUIAction implements StateChangingAction {
 
 	@Override
 	public ActionCommand execute(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res) throws Exception {

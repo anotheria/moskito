@@ -2,6 +2,15 @@
 	"producerChartWidth": 1200,
 	"producerChartHeight": 600,
     "connectivityMode": "LOCAL",
+    "@authentication": {
+        "authenticationEnabled": false,
+        "encryptionKey": "test-key",
+        "@credentials": [{"username": "tester", "password": "secret"}]
+    },
+    "@csrfProtection": {
+        "mode": "LENIENT",
+        "@trustedOrigins": ["https://trusted.example.com"]
+    },
     "@remotes": [
         {
             "name": "Develop",

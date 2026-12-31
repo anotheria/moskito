@@ -4,6 +4,7 @@ import net.anotheria.maf.action.AbortExecutionException;
 import net.anotheria.maf.action.Action;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
+import net.anotheria.moskito.webui.shared.csrf.CsrfGuard;
 import net.anotheria.maf.json.JSONResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -116,7 +117,7 @@ public abstract class BaseAJAXMoskitoUIAction implements Action {
 
 	@Override
 	public void preProcess(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res) throws Exception {
-
+		CsrfGuard.checkAction(this, req, res);
 	}
 
 	@Override

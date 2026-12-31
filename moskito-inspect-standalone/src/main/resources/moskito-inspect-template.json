@@ -9,6 +9,10 @@
         }
       ]
     },
+    "@csrfProtection" : {
+      "mode" : "LENIENT",
+      "@trustedOrigins" : []
+    },
 	"producerChartWidth": 1200,
 	"producerChartHeight": 600,
     "connectivityMode": "LOCAL",
