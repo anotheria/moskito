@@ -112,6 +112,7 @@ public abstract class GenericStats<T extends IGenericMetrics> extends AbstractSt
             StatValue stat = getMonitoredStatValue(metric);
             switch (metric.getType()) {
                 case INT: stat.setValueAsInt(Integer.class.cast(value)); break;
+                case DOUBLE_LEVEL:
                 case DOUBLE: stat.setValueAsDouble(Double.class.cast(value)); break;
                 case STRING: stat.setValueAsString(value.toString()); break;
                 case COUNTER:

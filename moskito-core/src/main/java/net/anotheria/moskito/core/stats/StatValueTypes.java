@@ -36,5 +36,10 @@ public enum StatValueTypes {
 	/**
 	 * A long-valued gauge whose current level is retained across interval updates.
 	 */
-	LEVEL;
+	LEVEL,
+	/**
+	 * A double-valued gauge whose current level is retained across interval updates, the double counterpart of
+	 * {@link #LEVEL}.
+	 */
+	DOUBLE_LEVEL;
 }

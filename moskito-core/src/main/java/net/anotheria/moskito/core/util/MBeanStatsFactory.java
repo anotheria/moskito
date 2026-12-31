@@ -40,17 +40,16 @@ public class MBeanStatsFactory {
 
         switch (attributeInfo.getType()) {
 
+            //numeric attributes are sampled current values, they have to survive an interval without a sample.
             case "long":
             case "java.lang.Long":
-                return StatValueTypes.LONG;
-
             case "int":
             case "java.lang.Integer":
-                return StatValueTypes.INT;
+                return StatValueTypes.LEVEL;
 
             case "double":
             case "java.lang.Double":
-                return StatValueTypes.DOUBLE;
+                return StatValueTypes.DOUBLE_LEVEL;
 
             case "String":
             case "java.lang.String":
@@ -85,17 +84,28 @@ public class MBeanStatsFactory {
 
             final Object mBeanValue = server.getAttribute(mbeanName, attributeName);
 
+            //numeric values can't take a null or non numeric attribute value, a string value stores "null".
+            final Number number = mBeanValue instanceof Number n ? n : null;
+
             switch (value.getType()) {
 
                 case LONG:
                 case LEVEL:
-                    value.setValueAsLong((Long) mBeanValue);
+                    if (number == null)
+                        return false;
+                    //int attributes are kept in long values too.
+                    value.setValueAsLong(number.longValue());
                     break;
                 case INT:
-                    value.setValueAsInt((Integer) mBeanValue);
+                    if (number == null)
+                        return false;
+                    value.setValueAsInt(number.intValue());
                     break;
                 case DOUBLE:
-                    value.setValueAsDouble((Double) mBeanValue);
+                case DOUBLE_LEVEL:
+                    if (number == null)
+                        return false;
+                    value.setValueAsDouble(number.doubleValue());
                     break;
                 case STRING:
                     value.setValueAsString(mBeanValue == null ? "null" : mBeanValue.toString());

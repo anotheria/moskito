@@ -3,6 +3,7 @@ package net.anotheria.moskito.core.predefined;
 import net.anotheria.moskito.core.producers.AbstractStats;
 import net.anotheria.moskito.core.stats.Interval;
 import net.anotheria.moskito.core.stats.StatValue;
+import net.anotheria.moskito.core.stats.StatValueTypes;
 import net.anotheria.moskito.core.stats.TimeUnit;
 import net.anotheria.moskito.core.stats.impl.StatValueFactory;
 
@@ -48,8 +49,9 @@ public class RuntimeStats extends AbstractStats {
 	public RuntimeStats(String aName,  Interval[] selectedIntervals){
 		super(aName);
 		processName = StatValueFactory.createStatValue("", "processName", selectedIntervals);
-		startTime = StatValueFactory.createStatValue(0L, "startTime", selectedIntervals); 
-		uptime = StatValueFactory.createStatValue(0L, "uptime", selectedIntervals);
+		//sampled levels, they have to survive an interval without a sample.
+		startTime = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "startTime", selectedIntervals);
+		uptime = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "uptime", selectedIntervals);
 
 		addStatValues(processName, startTime, uptime);
 	}

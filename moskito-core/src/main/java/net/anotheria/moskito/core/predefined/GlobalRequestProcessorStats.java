@@ -73,7 +73,7 @@ public class GlobalRequestProcessorStats extends AbstractStats {
     private GlobalRequestProcessorStats(String aName, Interval[] selectedIntervals) {
         super(aName);
         requestCount = StatValueFactory.createStatValue(StatValueTypes.DIFFLONG, "requestCount", selectedIntervals);
-        maxTime = StatValueFactory.createStatValue(StatValueTypes.DIFFLONG, "maxTime", selectedIntervals);
+        maxTime = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "maxTime", selectedIntervals);
         bytesReceived = StatValueFactory.createStatValue(StatValueTypes.DIFFLONG, "bytesReceived", selectedIntervals);
         bytesSent = StatValueFactory.createStatValue(StatValueTypes.DIFFLONG, "bytesSent", selectedIntervals);
         processingTime = StatValueFactory.createStatValue(StatValueTypes.DIFFLONG, "processingTime", selectedIntervals);
