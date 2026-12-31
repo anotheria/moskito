@@ -2,6 +2,10 @@
 	"producerChartWidth": 1200,
 	"producerChartHeight": 600,
     "connectivityMode": "LOCAL",
+    "@csrfProtection": {
+        "mode": "LENIENT",
+        "@trustedOrigins": ["https://trusted.example.com"]
+    },
     "@remotes": [
         {
             "name": "Develop",

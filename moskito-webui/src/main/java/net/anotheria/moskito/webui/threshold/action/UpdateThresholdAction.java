@@ -1,5 +1,6 @@
 package net.anotheria.moskito.webui.threshold.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.moskito.webui.threshold.api.ThresholdPO;
@@ -13,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author lrosenberg
  */
-public class UpdateThresholdAction extends BaseThresholdsAction {
+public class UpdateThresholdAction extends BaseThresholdsAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res) throws Exception {
 

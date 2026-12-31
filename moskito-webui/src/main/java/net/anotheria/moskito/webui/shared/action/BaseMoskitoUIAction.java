@@ -62,6 +62,7 @@ import net.anotheria.moskito.webui.shared.bean.AlertType;
 import net.anotheria.moskito.webui.shared.bean.LabelValueBean;
 import net.anotheria.moskito.webui.shared.bean.NaviItem;
 import net.anotheria.moskito.webui.shared.bean.UnitBean;
+import net.anotheria.moskito.webui.shared.csrf.CsrfGuard;
 import net.anotheria.moskito.webui.tags.api.TagAPI;
 import net.anotheria.moskito.webui.threshold.api.ThresholdAPI;
 import net.anotheria.moskito.webui.topproducers.api.TopProducersAPI;
@@ -427,6 +428,13 @@ public abstract class BaseMoskitoUIAction implements Action{
 		else
 			return;
 
+		// Switching the connection changes state, so a cross-site deep link must not do it.
+		if (!CsrfGuard.isAllowed(req)) {
+			log.warn("Ignored remoteConnection parameter of a cross-site request to {}", req.getRequestURI());
+			addAlert(AlertBean.create(AlertType.WARNING, "The link to another MoSKito instance came from another site and was ignored. Use the connection selector to connect."));
+			return;
+		}
+
 		String[] remoteHostAndPort;
 
 		if( (remoteHostAndPort = connection.split(":")).length == 2 ){
@@ -478,6 +486,8 @@ public abstract class BaseMoskitoUIAction implements Action{
 			res.sendError(403, "This action available only in beta mode.");
 			throw new AbortExecutionException();
 		}
+
+		CsrfGuard.checkAction(this, req, res);
 
 		String currentIntervalName = getCurrentInterval(req);
 
