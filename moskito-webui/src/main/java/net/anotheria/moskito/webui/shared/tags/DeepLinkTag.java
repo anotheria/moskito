@@ -49,11 +49,11 @@ public class DeepLinkTag extends SimpleTagSupport implements DynamicAttributes {
         // Begin `a` open tag
         out.print("<a ");
         // Adding href attribute to tag
-        out.print("href='" + getHref() + "' ");
+        out.print("href='" + Escape.html(getHref()) + "' ");
 
         // Adding all other attributes
         for (Map.Entry<String, Object> attribute : attributes.entrySet())
-            out.print(attribute.getKey() + "='" + attribute.getValue() + "' ");
+            out.print(attribute.getKey() + "='" + Escape.html(attribute.getValue()) + "' ");
 
         // Closing open `a` tag.
         out.print(">");

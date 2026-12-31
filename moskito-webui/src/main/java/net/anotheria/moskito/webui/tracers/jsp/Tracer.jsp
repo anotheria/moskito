@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 <!DOCTYPE html>
@@ -15,7 +15,7 @@
         <div class="box">
             <div class="box-title">
                 <h3 class="pull-left">
-                    Tracer for ${tracer.producerId}, enabled: ${tracer.enabled}, current entries: ${tracer.entryCount}, total seen: ${tracer.totalEntryCount}.
+                    Tracer for ${e:html(tracer.producerId)}, enabled: ${e:html(tracer.enabled)}, current entries: ${e:html(tracer.entryCount)}, total seen: ${e:html(tracer.totalEntryCount)}.
                 </h3>
             </div>
             <div class="box-content">
@@ -35,13 +35,13 @@
                             <td>
                                 <div>
                                     <i class="minus">–</i><i class="plus">+</i><i class="vline"></i>
-                                    <mos:deepLink href="mskShowJourneyCall?pJourneyName=${journeyName}&pTracedCallName=Trace-${trace.id}">Trace-${trace.id}</mos:deepLink>
+                                    <mos:deepLink href="mskShowJourneyCall?pJourneyName=${e:url(journeyName)}&pTracedCallName=Trace-${trace.id}">Trace-${e:html(trace.id)}</mos:deepLink>
                                 </div>
                             </td>
-                            <td>${trace.created}</td>
-                            <td>${trace.duration}</td>
-                            <td>${trace.elementCount}</td>
-                            <td>${trace.call}</td>
+                            <td>${e:html(trace.created)}</td>
+                            <td>${e:html(trace.duration)}</td>
+                            <td>${e:html(trace.elementCount)}</td>
+                            <td>${e:html(trace.call)}</td>
                         </tr>
                         <ano:notEmpty name="trace" property="tags">
                             <tr>
@@ -50,7 +50,7 @@
                                         <ul class="tags-list tracers-tags-list">
                                             <ano:iterate id="tag" name="trace" property="tags">
                                                 <li>
-                                                    <span class="tag-name"><ano:write name="tag" property="tagName"/>: </span><ano:write name="tag" property="tagValue"/>
+                                                    <span class="tag-name"><ano:write name="tag" property="tagName" filter="true"/>: </span><ano:write name="tag" property="tagValue" filter="true"/>
                                                 </li>
                                             </ano:iterate>
                                         </ul>
@@ -63,7 +63,7 @@
 
                                 <ul>
                                     <ano:iterate name="trace" property="elements" id="element" type="java.lang.StackTraceElement">
-                                        <li>${element}</li>
+                                        <li>${e:html(element)}</li>
                                     </ano:iterate>
                                 </ul>
                             </td>

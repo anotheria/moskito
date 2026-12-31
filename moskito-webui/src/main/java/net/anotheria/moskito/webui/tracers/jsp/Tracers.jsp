@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
@@ -28,7 +28,7 @@
             <div class="box-title">
                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse2"><i class="fa fa-caret-down"></i></a>
                 <h3 class="pull-left">
-                    Tracers (${tracersCount})
+                    Tracers (${e:html(tracersCount)})
                 </h3>
             </div>
             <div id="collapse2" class="box-content accordion-body collapse in">
@@ -45,19 +45,19 @@
                     <tbody>
                     <ano:iterate name="tracers" type="net.anotheria.moskito.webui.tracers.api.TracerAO" id="tracer" indexId="index">
                         <tr>
-                            <td><mos:deepLink  href="mskTracer?pTracerId=${tracer.tracerId}">${tracer.tracerId}</mos:deepLink ></td>
-                            <td>${tracer.enabled}</td>
-                            <td>${tracer.entryCount}</td>
-                            <td>${tracer.totalEntryCount}</td>
+                            <td><mos:deepLink  href="mskTracer?pTracerId=${e:url(tracer.tracerId)}">${e:html(tracer.tracerId)}</mos:deepLink ></td>
+                            <td>${e:html(tracer.enabled)}</td>
+                            <td>${e:html(tracer.entryCount)}</td>
+                            <td>${e:html(tracer.totalEntryCount)}</td>
                             <td>
-                                <mos:deepLink  href="mskRemoveTracer?pTracerId=${tracer.tracerId}" class="action-icon delete-icon tooltip-bottom" title="Delete"><i class="fa fa-ban"></i></mos:deepLink >
+                                <mos:deepLink  href="mskRemoveTracer?pTracerId=${e:url(tracer.tracerId)}" class="action-icon delete-icon tooltip-bottom" title="Delete"><i class="fa fa-ban"></i></mos:deepLink >
                                 <c:if test="${tracer.enabled}">
-                                    <mos:deepLink  href="mskDisableTracer?pTracerId=${tracer.tracerId}" class="action-icon toggle-on-icon tooltip-bottom" title="On - Disable"><i class="fa fa-toggle-on"></i></mos:deepLink >
+                                    <mos:deepLink  href="mskDisableTracer?pTracerId=${e:url(tracer.tracerId)}" class="action-icon toggle-on-icon tooltip-bottom" title="On - Disable"><i class="fa fa-toggle-on"></i></mos:deepLink >
                                 </c:if>
                                 <c:if test="${tracer.disabled}">
-                                    <mos:deepLink  href="mskEnableTracer?pTracerId=${tracer.tracerId}" class="action-icon toggle-off-icon tooltip-bottom" title="Off - Enable"><i class="fa fa-toggle-off"></i></mos:deepLink >
+                                    <mos:deepLink  href="mskEnableTracer?pTracerId=${e:url(tracer.tracerId)}" class="action-icon toggle-off-icon tooltip-bottom" title="Off - Enable"><i class="fa fa-toggle-off"></i></mos:deepLink >
                                 </c:if>
-                                <mos:deepLink  href="mskShowProducer?pProducerId=${tracer.producerId}" class="action-icon show-icon tooltip-bottom" title="ShowProducer"><i class="fa fa-search-plus"></i></mos:deepLink >
+                                <mos:deepLink  href="mskShowProducer?pProducerId=${e:url(tracer.producerId)}" class="action-icon show-icon tooltip-bottom" title="ShowProducer"><i class="fa fa-search-plus"></i></mos:deepLink >
                                 <mos:deepLink  href="mskAnalyzeJourney?pJourneyName=Traced-${tracer.producerId}" class="action-icon show-icon tooltip-bottom" title="" data-original-title="Analyze all traced calls in ${tracer.producerId}"><i class="fa fa-search-plus"></i></mos:deepLink >
                             </td>
                         </tr>

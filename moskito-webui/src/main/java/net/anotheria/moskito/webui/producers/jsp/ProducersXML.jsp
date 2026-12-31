@@ -5,9 +5,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <producers>
   <query>all producers</query>
-  <interval><msk:write name="currentInterval"/></interval>
-  <timestamp><msk:write name="timestamp"/></timestamp>
-  <date><msk:write name="timestampAsDate"/></date>
+  <interval><msk:write name="currentInterval" filter="true"/></interval>
+  <timestamp><msk:write name="timestamp" filter="true"/></timestamp>
+  <date><msk:write name="timestampAsDate" filter="true"/></date>
   <msk:iterate type="net.anotheria.moskito.webui.shared.bean.ProducerDecoratorBean" id="decorator" name="decorators">
     <decorator name="<msk:write name="decorator" property="name" filter="true"/>"><%--
     --%><msk:define name="decorator" property="captions" type="java.util.List" id="captions"/><%--
@@ -19,7 +19,7 @@
             <values>
 			<msk:iterate name="producer" property="firstStatsValues" id="value" type="net.anotheria.moskito.core.decorators.value.StatValueAO" indexId="ind"><%
 				String tagCaption = ((StatCaptionBean)captions.get(ind.intValue())).getCaption();
-			%><value name="<%=tagCaption%>" type="<msk:write name="value" property="type"/>"><msk:write name="value" property="value"/></value>
+			%><value name="<%=tagCaption%>" type="<msk:write name="value" property="type" filter="true"/>"><msk:write name="value" property="value" filter="true"/></value>
 			</msk:iterate>
             </values>
           </producer>

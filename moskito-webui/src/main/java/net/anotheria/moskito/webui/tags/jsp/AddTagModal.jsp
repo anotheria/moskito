@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 
 <div class="modal fade" id="addTagModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
@@ -17,7 +17,7 @@
                         <select id="attributeSourceSelectInput" name="pAttributeSource" class="form-control" required>
                             <option disabled value selected="selected">Select attribute source</option>
                             <ano:iterate name="attributeSources" id="source" type="net.anotheria.moskito.core.config.tagging.CustomTagSource">
-                                <option value="${source.name}">${source.name}</option>
+                                <option value="${e:html(source.name)}">${e:html(source.name)}</option>
                             </ano:iterate>
                         </select>
                     </div>

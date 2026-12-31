@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 <!DOCTYPE html>
@@ -27,7 +27,7 @@
             <div class="box-title">
                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse2"><i class="fa fa-caret-down"></i></a>
                 <h3 class="pull-left">
-                    Plugins (${pluginsCount})
+                    Plugins (${e:html(pluginsCount)})
                 </h3>
             </div>
             <div id="collapse2" class="box-content accordion-body collapse in">
@@ -44,11 +44,11 @@
                     <tbody>
                     <ano:iterate name="plugins" type="net.anotheria.moskito.webui.shared.api.PluginAO" id="plugin" indexId="index">
                         <tr>
-                            <td>${plugin.name}</td>
-                            <td>${plugin.className}</td>
-                            <td>${plugin.configurationName}</td>
-                            <td>${plugin.description}</td>
-                            <td><mos:deepLink  href="mskRemovePlugin?pPluginName=${plugin.name}" class="action-icon delete-icon tooltip-bottom" title="Delete"><i class="fa fa-ban"></i></mos:deepLink ></td>
+                            <td>${e:html(plugin.name)}</td>
+                            <td>${e:html(plugin.className)}</td>
+                            <td>${e:html(plugin.configurationName)}</td>
+                            <td>${e:html(plugin.description)}</td>
+                            <td><mos:deepLink  href="mskRemovePlugin?pPluginName=${e:url(plugin.name)}" class="action-icon delete-icon tooltip-bottom" title="Delete"><i class="fa fa-ban"></i></mos:deepLink ></td>
                         </tr>
                     </ano:iterate>
                     </tbody>

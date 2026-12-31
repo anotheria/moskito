@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 <!DOCTYPE html>
@@ -42,8 +42,8 @@
                     <tbody>
                     <ano:iterate name="remotes" type="net.anotheria.moskito.webui.shared.bean.LabelValueBean" id="remote" indexId="index">
                         <tr>
-                            <td>${remote.label}</td>
-                            <td><mos:deepLink  href="mskRemoveRemote?pName=${remote.value}" class="action-icon delete-icon tooltip-bottom" title="Remove"><i class="fa fa-ban"></i></mos:deepLink ></td>
+                            <td>${e:html(remote.label)}</td>
+                            <td><mos:deepLink  href="mskRemoveRemote?pName=${e:url(remote.value)}" class="action-icon delete-icon tooltip-bottom" title="Remove"><i class="fa fa-ban"></i></mos:deepLink ></td>
                         </tr>
                     </ano:iterate>
                     </tbody>

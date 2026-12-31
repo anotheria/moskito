@@ -10,7 +10,8 @@ var D3chart = (function () {
     var instance;
 
     function createD3chart() {
-        _.templateSettings.interpolate = /{{([\s\S]+?)}}/g;
+        // {{x}} HTML-escapes x: series names come from monitored data (stat names, producer ids, user agents ...)
+        _.templateSettings.escape = /{{([\s\S]+?)}}/g;
 
         // init D3 event dispatcher
         var dispatch = d3.dispatch("resizeLineCharts", "refreshLineCharts", "refreshGauge");

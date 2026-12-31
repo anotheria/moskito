@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
 %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
 %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
@@ -13,13 +13,13 @@
             <div class="box-title">
                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse2"><i class="fa fa-caret-down"></i></a>
                 <h3 class="pull-left">
-                    <mos:deepLink  href="mskShowJourneys">Journeys</mos:deepLink > :: ${journey.name}
+                    <mos:deepLink  href="mskShowJourneys">Journeys</mos:deepLink > :: ${e:html(journey.name)}
                 </h3>
                 <div class="box-right-nav">
                     <a href="" class="tooltip-bottom" title="Help"><i class="fa fa-info-circle"></i></a>
                 </div>
             </div>
-            <p class="paddner">JourneyName: <b>${journey.name}</b>, Created: <b>${journey.created}</b>, Active: <b>${journey.active}</b>, Calls: <b>${journey.numberOfCalls}</b>, Last Activity <b>${journey.lastActivity}</b></p>
+            <p class="paddner">JourneyName: <b>${e:html(journey.name)}</b>, Created: <b>${e:html(journey.created)}</b>, Active: <b>${e:html(journey.active)}</b>, Calls: <b>${e:html(journey.numberOfCalls)}</b>, Last Activity <b>${e:html(journey.lastActivity)}</b></p>
             <div id="collapse2" class="box-content accordion-body collapse in">
 
                 <table class="table table-striped tablesorter">
@@ -35,15 +35,15 @@
                     <tbody>
                     <ano:iterate name="calls" type="net.anotheria.moskito.webui.journey.api.JourneySingleTracedCallAO" id="tracedCall" indexId="index">
                         <tr>
-                            <td>${index}</td>
+                            <td>${e:html(index)}</td>
                             <td>
-                                <mos:deepLink  href="mskShowJourneyCall?pJourneyName=${journey.name}&pPos=${index}">
-                                    ${tracedCall.name}
+                                <mos:deepLink  href="mskShowJourneyCall?pJourneyName=${e:url(journey.name)}&pPos=${e:url(index)}">
+                                    ${e:html(tracedCall.name)}
                                 </mos:deepLink >
                             </td>
-                            <td>${tracedCall.date}</td>
-                            <td>${tracedCall.containedSteps}</td>
-                            <td>${tracedCall.duration}</td>
+                            <td>${e:html(tracedCall.date)}</td>
+                            <td>${e:html(tracedCall.containedSteps)}</td>
+                            <td>${e:html(tracedCall.duration)}</td>
 
                         </tr>
                     </ano:iterate>

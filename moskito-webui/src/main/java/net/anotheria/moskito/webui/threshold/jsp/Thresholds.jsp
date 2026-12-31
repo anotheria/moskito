@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
         %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
         %><!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns="http://www.w3.org/1999/html">
@@ -11,7 +11,7 @@
     <ano:equal name="newThresholdAdded" value="true">
         <div class="alert alert-success alert-dismissable">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            Threshold <ano:write name="newThresholdName"/> added!
+            Threshold <ano:write name="newThresholdName" filter="true"/> added!
         </div>
     </ano:equal>
     <div class="content">
@@ -44,24 +44,24 @@
                     <ano:iterate name="thresholds" type="net.anotheria.moskito.webui.threshold.bean.ThresholdStatusBean" id="threshold" indexId="index">
                     <tr>
                         <ano:equal name="threshold" property="custom" value="false">
-                            <td><a class="threshold-update-link" data-id="${threshold.id}" href="#">${threshold.name}</a></td>
+                            <td><a class="threshold-update-link" data-id="${e:html(threshold.id)}" href="#">${e:html(threshold.name)}</a></td>
                         </ano:equal>
                         <ano:equal name="threshold" property="custom" value="true">
-                            <td>${threshold.name}</td>
+                            <td>${e:html(threshold.name)}</td>
                         </ano:equal>
-                        <td><i class="status status-${threshold.colorCode}"></i></td>
-                        <td>${threshold.value}</td>
-                        <td><i class="status status-${threshold.previousColorCode}"></i> <i class="fa fa-long-arrow-right"></i> <i class="status status-${threshold.colorCode}"></i></td>
-                        <td>${threshold.timestamp}</td>
-                        <td>${threshold.flipCount}</td>
-                        <td>${threshold.description}</td>
+                        <td><i class="status status-${e:html(threshold.colorCode)}"></i></td>
+                        <td>${e:html(threshold.value)}</td>
+                        <td><i class="status status-${e:html(threshold.previousColorCode)}"></i> <i class="fa fa-long-arrow-right"></i> <i class="status status-${e:html(threshold.colorCode)}"></i></td>
+                        <td>${e:html(threshold.timestamp)}</td>
+                        <td>${e:html(threshold.flipCount)}</td>
+                        <td>${e:html(threshold.description)}</td>
                         <td class="actions-links">
-                            <a href="#mskThresholdDelete" data-toggle="modal" data-target="#mskThresholdDelete" data-id="${threshold.id}" class="action-icon delete-icon tooltip-bottom" title="Delete ${threshold.name}"><i class="fa fa-ban"></i></a>
+                            <a href="#mskThresholdDelete" data-toggle="modal" data-target="#mskThresholdDelete" data-id="${e:html(threshold.id)}" class="action-icon delete-icon tooltip-bottom" title="Delete ${e:html(threshold.name)}"><i class="fa fa-ban"></i></a>
                             <ano:equal name="threshold" property="custom" value="false">
-                                <a href="#" class="action-icon edit-icon tooltip-bottom threshold-update-link" data-id="${threshold.id}" title="Edit ${threshold.name}"><i class="fa fa-pencil"></i></a>
+                                <a href="#" class="action-icon edit-icon tooltip-bottom threshold-update-link" data-id="${e:html(threshold.id)}" title="Edit ${e:html(threshold.name)}"><i class="fa fa-pencil"></i></a>
                             </ano:equal>
                             <ano:iF test="${threshold.dashboardsToAdd != ''}">
-                                <a onclick="addTresholds('${threshold.name}', '${threshold.dashboardsToAdd}');" href="#" class="action-icon edit-icon tooltip-bottom" title="Add ${threshold.name} to dashboard"><i class="fa fa-cog"></i></a>
+                                <a onclick="addTresholds('${e:js(threshold.name)}', '${e:js(threshold.dashboardsToAdd)}');" href="#" class="action-icon edit-icon tooltip-bottom" title="Add ${e:html(threshold.name)} to dashboard"><i class="fa fa-cog"></i></a>
                             </ano:iF>
                         </td>
                     </tr>
@@ -94,10 +94,10 @@
                     <tbody>
                     <ano:iterate name="alerts" type="net.anotheria.moskito.webui.threshold.api.ThresholdAlertAO" id="alert" indexId="index">
                     <tr>
-                        <td>${alert.timestamp}</td>
-                        <td><a class="threshold-update-link" data-id="${alert.id}" href="#">${alert.name}</a></td>
-                        <td><i class="status status-${alert.oldColorCode}"></i> <i class="fa fa-long-arrow-right"></i> <i class="status status-${alert.newColorCode}"></i></td>
-                        <td>${alert.oldValue} <i class="fa fa-long-arrow-right"></i> ${alert.newValue}</td>
+                        <td>${e:html(alert.timestamp)}</td>
+                        <td><a class="threshold-update-link" data-id="${e:html(alert.id)}" href="#">${e:html(alert.name)}</a></td>
+                        <td><i class="status status-${e:html(alert.oldColorCode)}"></i> <i class="fa fa-long-arrow-right"></i> <i class="status status-${e:html(alert.newColorCode)}"></i></td>
+                        <td>${e:html(alert.oldValue)} <i class="fa fa-long-arrow-right"></i> ${e:html(alert.newValue)}</td>
                     </tr>
                     </ano:iterate>
                     </tbody>

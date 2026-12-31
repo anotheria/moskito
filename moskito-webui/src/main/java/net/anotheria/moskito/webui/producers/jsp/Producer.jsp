@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true"
 %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
 %><%@ taglib prefix="c" uri="jakarta.tags.core"
 %>
@@ -14,12 +14,12 @@
     <ano:equal name="newThresholdAdded" value="true">
         <div class="alert alert-success alert-dismissable">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            Threshold <ano:write name="newThresholdName"/> added!
+            Threshold <ano:write name="newThresholdName" filter="true"/> added!
         </div>
         <ano:equal name="newAccumulatorAdded" value="true">
             <div class="alert alert-success alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                Accumulator <ano:write name="newAccumulatorName"/> added!
+                Accumulator <ano:write name="newAccumulatorName" filter="true"/> added!
             </div>
         </ano:equal>
     </ano:equal>
@@ -31,13 +31,13 @@
                 <ano:iterate name="thresholds" type="net.anotheria.moskito.webui.threshold.bean.ThresholdStatusBean" id="threshold">
                     <div class="col-lg-3 col-md-3 col-sm-4">
                         <div class="box threshold-item tooltip-bottom">
-                            <i class="status status-${threshold.colorCode}"></i>
-                            <span class="threshold-title">${threshold.name}&nbsp;${threshold.value}</span>
+                            <i class="status status-${e:html(threshold.colorCode)}"></i>
+                            <span class="threshold-title">${e:html(threshold.name)}&nbsp;${e:html(threshold.value)}</span>
                             <div class="box-right-nav dropdown threshold-body">
                                 <a href="#" data-target="#" data-toggle="dropdown"><i class="fa fa-cog"></i></a>
                                 <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dLabel">
                                     <ano:iF test="${threshold.dashboardsToAdd != ''}">
-                                        <li><a onclick="addTresholds('${threshold.name}', '${threshold.dashboardsToAdd}')" >Add to Dashboard</a></li>
+                                        <li><a onclick="addTresholds('${e:js(threshold.name)}', '${e:js(threshold.dashboardsToAdd)}')" >Add to Dashboard</a></li>
                                     </ano:iF>
                                 </ul>
                             </div>
@@ -53,13 +53,13 @@
     <div class="box-content paddner">
         <dl class="dl-horizontal pull-left">
             <dt>Producer:</dt>
-            <dd>${producer.producerId}</dd>
+            <dd>${e:html(producer.producerId)}</dd>
             <dt>Category:</dt>
-            <dd><mos:deepLink  href="mskShowProducersByCategory?pCategory=${producer.category}">${producer.category}</mos:deepLink></dd>
+            <dd><mos:deepLink  href="mskShowProducersByCategory?pCategory=${e:url(producer.category)}">${e:html(producer.category)}</mos:deepLink></dd>
             <dt>Subsystem:</dt>
-            <dd><mos:deepLink  href="mskShowProducersBySubsystem?pSubsystem=${producer.subsystem}">${producer.subsystem}</mos:deepLink></dd>
+            <dd><mos:deepLink  href="mskShowProducersBySubsystem?pSubsystem=${e:url(producer.subsystem)}">${e:html(producer.subsystem)}</mos:deepLink></dd>
             <dt>Сlass:</dt>
-            <dd>${producer.producerClassName}</dd>
+            <dd>${e:html(producer.producerClassName)}</dd>
         </dl>
         <div class="pull-right">
             <mos:deepLink  href="${linkToCurrentPage}&pForward=selection&target=Accumulator" class="btn btn-default" onclick="new_accumulator(); return false"><i class="fa fa-plus"></i> Accumulator</mos:deepLink>
@@ -67,30 +67,30 @@
             <c:if test="${producer.traceable}">
                 <c:choose>
                 <c:when test="${producer.traced}">
-                    <mos:deepLink  href="mskTracer?pProducerId=${producer.producerId}" class="btn btn-success" onclick=""><i class="fa fa-binoculars"></i> Tracer</mos:deepLink>
+                    <mos:deepLink  href="mskTracer?pProducerId=${e:url(producer.producerId)}" class="btn btn-success" onclick=""><i class="fa fa-binoculars"></i> Tracer</mos:deepLink>
                 </c:when>
                 <c:otherwise>
-                    <mos:deepLink  href="mskCreateTracer?pProducerId=${producer.producerId}" class="btn btn-default" onclick=""><i class="fa fa-plus"></i> Tracer</mos:deepLink>
+                    <mos:deepLink  href="mskCreateTracer?pProducerId=${e:url(producer.producerId)}" class="btn btn-default" onclick=""><i class="fa fa-plus"></i> Tracer</mos:deepLink>
                 </c:otherwise>
                 </c:choose>
             </c:if>
             <c:if test="${producer.loggingSupported}">
                 <c:choose>
                     <c:when test="${producer.loggingEnabled}">
-                        <mos:deepLink  href="mskDisableLogging?pProducerId=${producer.producerId}" class="btn btn-success" onclick=""><i class="fa fa-power-off"></i> Logging</mos:deepLink>
+                        <mos:deepLink  href="mskDisableLogging?pProducerId=${e:url(producer.producerId)}" class="btn btn-success" onclick=""><i class="fa fa-power-off"></i> Logging</mos:deepLink>
                     </c:when>
                     <c:otherwise>
-                        <mos:deepLink  href="mskEnableLogging?pProducerId=${producer.producerId}" class="btn btn-default" onclick=""><i class="fa fa-power-off"></i> Logging</mos:deepLink>
+                        <mos:deepLink  href="mskEnableLogging?pProducerId=${e:url(producer.producerId)}" class="btn btn-default" onclick=""><i class="fa fa-power-off"></i> Logging</mos:deepLink>
                     </c:otherwise>
                 </c:choose>
             </c:if>
             <c:if test="${producer.sourceMonitoringSupported}">
                 <c:choose>
                     <c:when test="${producer.sourceMonitoringEnabled}">
-                        <mos:deepLink  href="mskDisableSourceMonitoring?pProducerId=${producer.producerId}" class="btn btn-success" onclick=""><i class="fa fa-power-off"></i> SourceMonitoring</mos:deepLink>
+                        <mos:deepLink  href="mskDisableSourceMonitoring?pProducerId=${e:url(producer.producerId)}" class="btn btn-success" onclick=""><i class="fa fa-power-off"></i> SourceMonitoring</mos:deepLink>
                     </c:when>
                     <c:otherwise>
-                        <mos:deepLink  href="mskEnableSourceMonitoring?pProducerId=${producer.producerId}" class="btn btn-default" onclick=""><i class="fa fa-power-off"></i> SourceMonitoring</mos:deepLink>
+                        <mos:deepLink  href="mskEnableSourceMonitoring?pProducerId=${e:url(producer.producerId)}" class="btn btn-default" onclick=""><i class="fa fa-power-off"></i> SourceMonitoring</mos:deepLink>
                     </c:otherwise>
                 </c:choose>
             </c:if>
@@ -99,7 +99,7 @@
             </c:if>
 
             <ano:notEmpty name="dashboardNames">
-                <a onclick="addProducer('${producer.producerId}', '<ano:write name="dashboardNames" />');" href="#" class="btn btn-default"><i class="fa fa-plus"></i> Add to Dashboard</a>
+                <a onclick="addProducer('${e:js(producer.producerId)}', '${e:js(dashboardNames)}');" href="#" class="btn btn-default"><i class="fa fa-plus"></i> Add to Dashboard</a>
             </ano:notEmpty>
         </div>
     </div>
@@ -110,10 +110,10 @@
     <div class="box-title">
         <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapseproducer"><i class="fa fa-caret-down"></i></a>
         <h3 class="pull-left">
-            ${producer.producerId}
+            ${e:html(producer.producerId)}
         </h3>
         <div class="box-right-nav">
-            <a onclick="showProducerHelpModal('${decorator.name}');return false;" href="" class="tooltip-bottom" title="Help"><i class="fa fa-info-circle"></i></a>
+            <a onclick="showProducerHelpModal('${e:js(decorator.name)}');return false;" href="" class="tooltip-bottom" title="Help"><i class="fa fa-info-circle"></i></a>
         </div>
     </div>
     <div id="collapseproducer" class="box-content accordion-body collapse in">
@@ -122,9 +122,9 @@
             <tr>
                 <th>Name <i class="fa fa-caret-down"></i></th>
                 <ano:iterate name="decorator" property="captions" type="net.anotheria.moskito.core.decorators.value.StatCaptionBean" id="caption" indexId="ind">
-                    <th title="<ano:write name="caption" property="shortExplanation"/>" class="{sorter: 'commaNumber'} table-column">
-                        <!-- variable for this graph is <ano:write name="decorator" property="name"/>_<ano:write name="caption" property="jsVariableName"/> -->
-                        <input type="hidden" value="<ano:write name="decorator" property="name"/>_<ano:write name="caption" property="jsVariableName"/>"/>${caption.caption} <i class="fa fa-caret-down"></i><i class="chart-icon tooltip-bottom" title="Show chart"></i></th>
+                    <th title="<ano:write name="caption" property="shortExplanation" filter="true"/>" class="{sorter: 'commaNumber'} table-column">
+                        <!-- variable for this graph is <ano:write name="decorator" property="name" filter="true"/>_<ano:write name="caption" property="jsVariableName" filter="true"/> -->
+                        <input type="hidden" value="<ano:write name="decorator" property="name" filter="true"/>_<ano:write name="caption" property="jsVariableName" filter="true"/>"/>${e:html(caption.caption)} <i class="fa fa-caret-down"></i><i class="chart-icon tooltip-bottom" title="Show chart"></i></th>
                     </th>
                 </ano:iterate>
                 <c:if test="${producer.traceable}">
@@ -136,15 +136,15 @@
             <tbody>
             <ano:iterate name="decorator" property="stats" id="stat" type="net.anotheria.moskito.webui.shared.bean.StatBean" indexId="index">
                 <tr>
-                    <td>${stat.name}</td>
+                    <td>${e:html(stat.name)}</td>
                     <ano:iterate name="stat" property="values" id="value" type="net.anotheria.moskito.core.decorators.value.StatValueAO">
-                        <td class="producers-table-stats_value" title="${stat.name}.${value.name}=${value.value}">
-                            ${value.value}
+                        <td class="producers-table-stats_value" title="${e:html(stat.name)}.${e:html(value.name)}=${e:html(value.value)}">
+                            ${e:html(value.value)}
                         </td>
                     </ano:iterate>
                     <c:if test="${producer.traceable}">
                         <td class="producers-table-stats_value" title="Tracer">
-                            <mos:deepLink  href="mskCreateTracer?pProducerId=${producer.producerId}&pStatName=${stat.name}" onclick=""><i class="fa fa-plus"></i><i class="fa fa-binoculars"></i></mos:deepLink>
+                            <mos:deepLink  href="mskCreateTracer?pProducerId=${e:url(producer.producerId)}&pStatName=${e:url(stat.name)}" onclick=""><i class="fa fa-plus"></i><i class="fa fa-binoculars"></i></mos:deepLink>
                         </td>
                     </c:if>
                 </tr>
@@ -154,10 +154,10 @@
                 <ano:define id="cumulatedStat" name="decorator" property="cumulatedStat"/>
                 <tfoot>
                 <tr>
-                    <td>${cumulatedStat.name}</td>
+                    <td>${e:html(cumulatedStat.name)}</td>
                     <ano:iterate name="cumulatedStat" property="values" id="value" type="net.anotheria.moskito.core.decorators.value.StatValueAO">
-                        <td title="${cumulatedStat.name}.${value.name}=${value.value}">
-                                ${value.value}
+                        <td title="${e:html(cumulatedStat.name)}.${e:html(value.name)}=${e:html(value.value)}">
+                                ${e:html(value.value)}
                         </td>
                     </ano:iterate>
                 </tr>
@@ -174,7 +174,7 @@
     <ano:present name="accumulatorsPresent">
     <ano:present name="accumulatorsColors">
         <script type="text/javascript">
-            var accumulatorsColors = <ano:write name="accumulatorsColors"/>;
+            var accumulatorsColors = ${e:json(accumulatorsColors)};
         </script>
     </ano:present>
 
@@ -207,7 +207,7 @@
 
                 <ano:present name="thresholdGraphColors">
                     <ano:iterate name="thresholdGraphColors" type="net.anotheria.moskito.webui.util.ThresholdGraphColor" id="thresholdGraphColor">
-                        colors["<ano:write name="thresholdGraphColor" property="status"/>"] = "<ano:write name="thresholdGraphColor" property="color"/>";
+                        colors["${e:js(thresholdGraphColor.status)}"] = "${e:js(thresholdGraphColor.color)}";
                     </ano:iterate>
                 </ano:present>
 
@@ -230,10 +230,10 @@
                 <div class="box" id="parentBox">
                     <div class="box-title">
                         <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse"
-                           href="#collapse-chart-${singleGraph.nameForJS}"><i class="fa fa-caret-down"></i></a>
+                           href="#collapse-chart-${e:html(singleGraph.nameForJS)}"><i class="fa fa-caret-down"></i></a>
 
                         <h3 class="pull-left chart-header">
-                            Chart for ${singleGraph.name}
+                            Chart for ${e:html(singleGraph.name)}
                         </h3>
 
                         <div class="box-right-nav dropdown">
@@ -241,15 +241,15 @@
                             <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dLabel">
                                 <li><a href="" class="save_as">Screenshot</a></li>
                                 <ano:iF test="${chart.dashboardsToAdd != ''}">
-                                    <li><a onclick="addChart('${singleGraph.name}','${requestScope.dashboardNames}')">Add to Dashboard</a></li>
+                                    <li><a onclick="addChart('${e:js(singleGraph.name)}','${e:js(requestScope.dashboardNames)}')">Add to Dashboard</a></li>
                                 </ano:iF>
                             </ul>
                         </div>
                     </div>
-                    <div id="collapse-chart-${singleGraph.nameForJS}"
+                    <div id="collapse-chart-${e:html(singleGraph.nameForJS)}"
                          class="box-content accordion-body collapse in">
                         <div class="paddner">
-                            <div id="chart_accum${singleGraph.nameForJS}" class="accumulator-chart"></div>
+                            <div id="chart_accum${e:html(singleGraph.nameForJS)}" class="accumulator-chart"></div>
                         </div>
                     </div>
                 </div>
@@ -276,7 +276,7 @@
     <script type="text/javascript">
         // Many charts
         if ('multipleGraphData' in window) {
-            var names = '${accNames}'.slice(1, -1).split(', ');
+            var names = '${e:js(accNames)}'.slice(1, -1).split(', ');
             var containerSelectors = $('.accumulator-chart').map(function () {
                 return $(this).attr("id");
             });
@@ -290,7 +290,7 @@
                     names: [names[index]],
                     data: graphData,
                     colors: accumulatorsColors,
-                    type: '<ano:write name="type"/>',
+                    type: '${e:js(type)}',
                     title: names[index],
                     dataType: 'datetime',
                     options: {
@@ -309,14 +309,14 @@
         }
         // One chart with one or more lines
         else {
-            var names = ('${singleGraph.name}' && ['${singleGraph.name}']) || '${accNames}'.slice(1, -1).split(', ');
+            var names = ('${e:js(singleGraph.name)}' && ['${e:js(singleGraph.name)}']) || '${e:js(accNames)}'.slice(1, -1).split(', ');
 
             var chartParams = {
-                container: 'chart_accum${singleGraph.nameForJS}',
+                container: 'chart_accum${e:js(singleGraph.nameForJS)}',
                 names: names,
                 data: data,
                 colors: accumulatorsColors,
-                type: '<ano:write name="type"/>',
+                type: '${e:js(type)}',
                 title: '',
                 dataType: 'datetime',
                 options: {
@@ -370,12 +370,12 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                    <h4 class="modal-title" id="myModalLabel">Inspect Producer '${producer.producerId}' creation location:</h4>
+                    <h4 class="modal-title" id="myModalLabel">Inspect Producer '${e:html(producer.producerId)}' creation location:</h4>
                 </div>
                 <div class="modal-body">
                     <ul>
                         <ano:iterate name="creationTrace" type="java.lang.String" id="line">
-                            <li>${line}</li>
+                            <li>${e:html(line)}</li>
                         </ano:iterate>
                     </ul>
                 </div>
@@ -386,11 +386,11 @@
 <div class="modal fade" id="createNewThreshold" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
     <div class="modal-dialog form">
         <form name="CreateThreshold" action="mskThresholdCreate" method="GET">
-            <input type="hidden" name="producerId" value="${producer.producerId}"/>
+            <input type="hidden" name="producerId" value="${e:html(producer.producerId)}"/>
             <input type="hidden" name="target" value="Threshold"/>
             <input type="hidden" name="statName"/>
             <input type="hidden" name="valueName"/>
-            <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
+            <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
 
         <div class="modal-content">
             <div class="modal-header modal-header__align-justify">
@@ -478,8 +478,8 @@
                             <label for="Interval">Interval</label>
                             <select name="interval" class="form-control" id="Interval">
                                 <ano:iterate name="intervals" id="interval" type="net.anotheria.moskito.webui.shared.api.IntervalInfoAO">
-                                    <option value="${interval.name}" <ano:equal name="interval" property="name" value="<%=currentInterval%>">selected="selected"</ano:equal>>
-                                        ${interval.name}
+                                    <option value="${e:html(interval.name)}" <ano:equal name="interval" property="name" value="<%=currentInterval%>">selected="selected"</ano:equal>>
+                                        ${e:html(interval.name)}
                                     </option>
                                 </ano:iterate>
                             </select>
@@ -490,8 +490,8 @@
                             <label for="TimeUnite">TimeUnit</label>
                             <select name="unit" id="TimeUnite" class="form-control">
                                 <ano:iterate name="units" id="unit" type="net.anotheria.moskito.webui.shared.bean.UnitBean">
-                                    <option value="<ano:write name="unit" property="unitName"/>" <ano:equal name="unit" property="unitName" value="<%=currentUnit%>">selected="selected"</ano:equal>>
-                                        ${unit.unitName}
+                                    <option value="<ano:write name="unit" property="unitName" filter="true"/>" <ano:equal name="unit" property="unitName" value="<%=currentUnit%>">selected="selected"</ano:equal>>
+                                        ${e:html(unit.unitName)}
                                     </option>
                                 </ano:iterate>
                             </select>
@@ -503,7 +503,7 @@
             <div class="form-group">
                 <dl class="dl-horizontal">
                     <dt>Producer:</dt>
-                    <dd>${producer.producerId}</dd>
+                    <dd>${e:html(producer.producerId)}</dd>
                 </dl>
             </div>
 
@@ -513,17 +513,17 @@
                     <tr>
                         <th>Name</th>
                         <ano:iterate name="decorator" property="captions" type="net.anotheria.moskito.core.decorators.value.StatCaptionBean" id="caption" indexId="ind">
-                            <th>${caption.caption}</th>
+                            <th>${e:html(caption.caption)}</th>
                         </ano:iterate>
                     </tr>
                     </thead>
                     <tbody>
                     <ano:iterate name="decorator" property="stats" id="stat" type="net.anotheria.moskito.webui.shared.bean.StatBean" indexId="index">
                         <tr>
-                            <td>${stat.name}</td>
+                            <td>${e:html(stat.name)}</td>
                             <ano:iterate name="stat" property="values" id="value" type="net.anotheria.moskito.core.decorators.value.StatValueAO">
                                 <td>
-                                    <a href="#" onclick="setandsubmit('${value.name}', '${stat.name}'); return false"><i class="fa fa-plus"></i></a>
+                                    <a href="#" onclick="setandsubmit('${e:js(value.name)}', '${e:js(stat.name)}'); return false"><i class="fa fa-plus"></i></a>
                                 </td>
                             </ano:iterate>
                         </tr>
@@ -543,11 +543,11 @@
 <div class="modal fade" id="createNewAccumulator" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
     <div class="modal-dialog form modal-lg">
         <form name="CreateAccumulator" action="mskAccumulatorCreate" method="GET">
-            <input type="hidden" name="producerId" value="${producer.producerId}"/>
+            <input type="hidden" name="producerId" value="${e:html(producer.producerId)}"/>
             <input type="hidden" name="target" value="Accumulator"/>
             <input type="hidden" name="statName"/>
             <input type="hidden" name="valueName"/>
-            <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
+            <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
 
             <div class="modal-content">
                 <div class="modal-header">
@@ -566,8 +566,8 @@
                                 <label for="Interval">Interval</label>
                                 <select name="interval" class="form-control" id="Interval">
                                     <ano:iterate name="intervals" id="interval" type="net.anotheria.moskito.webui.shared.api.IntervalInfoAO">
-                                        <option value="${interval.name}" <ano:equal name="interval" property="name" value="<%=currentInterval%>">selected="selected"</ano:equal>>
-                                            <ano:write name="interval" property="name"/>
+                                        <option value="${e:html(interval.name)}" <ano:equal name="interval" property="name" value="<%=currentInterval%>">selected="selected"</ano:equal>>
+                                            <ano:write name="interval" property="name" filter="true"/>
                                         </option>
                                     </ano:iterate>
                                 </select>
@@ -578,8 +578,8 @@
                                 <label for="TimeUnite">TimeUnit</label>
                                 <select name="unit" id="TimeUnite" class="form-control">
                                     <ano:iterate name="units" id="unit" type="net.anotheria.moskito.webui.shared.bean.UnitBean">
-                                        <option value="<ano:write name="unit" property="unitName"/>" <ano:equal name="unit" property="unitName" value="<%=currentUnit%>">selected="selected"</ano:equal>>
-                                            ${unit.unitName}
+                                        <option value="<ano:write name="unit" property="unitName" filter="true"/>" <ano:equal name="unit" property="unitName" value="<%=currentUnit%>">selected="selected"</ano:equal>>
+                                            ${e:html(unit.unitName)}
                                         </option>
                                     </ano:iterate>
                                 </select>
@@ -591,7 +591,7 @@
                 <div class="form-group">
                     <dl class="dl-horizontal">
                         <dt>Producer:</dt>
-                        <dd>${producer.producerId}</dd>
+                        <dd>${e:html(producer.producerId)}</dd>
                     </dl>
                 </div>
 
@@ -601,17 +601,17 @@
                         <tr>
                             <th>Name</th>
                             <ano:iterate name="decorator" property="captions" type="net.anotheria.moskito.core.decorators.value.StatCaptionBean" id="caption" indexId="ind">
-                                <th>${caption.caption}</th>
+                                <th>${e:html(caption.caption)}</th>
                             </ano:iterate>
                         </tr>
                         </thead>
                         <tbody>
                         <ano:iterate name="decorator" property="stats" id="stat" type="net.anotheria.moskito.webui.shared.bean.StatBean" indexId="index">
                             <tr>
-                                <td>${stat.name}</td>
+                                <td>${e:html(stat.name)}</td>
                                 <ano:iterate name="stat" property="values" id="value" type="net.anotheria.moskito.core.decorators.value.StatValueAO">
                                     <td>
-                                        <a href="#" onclick="setandsubmitAccumulator('${value.name}', '${stat.name}'); return false"><i class="fa fa-plus"></i></a>
+                                        <a href="#" onclick="setandsubmitAccumulator('${e:js(value.name)}', '${e:js(stat.name)}'); return false"><i class="fa fa-plus"></i></a>
                                     </td>
                                 </ano:iterate>
                             </tr>

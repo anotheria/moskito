@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true" %>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
@@ -6,7 +6,7 @@
 
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-        <title>${title}</title>
+        <title>${e:html(title)}</title>
         <link type="text/css" rel="stylesheet" rev="stylesheet" href="../moskito/ext/bootstrap-3.1.1/css/bootstrap.css" />
         <link type="text/css" rel="stylesheet" rev="stylesheet" href="../moskito/font/style.css" />
         <link type="text/css" rel="stylesheet" rev="stylesheet" href="../moskito/ext/select2-3.4.6/select2.css" />
@@ -22,7 +22,7 @@
             <div class="login__content">
 
                 <div class="login__block login__titleContainer">
-                    <img src="${pageContext.request.contextPath}/moskito/int/img/moskito.png" height="200">
+                    <img src="${e:html(pageContext.request.contextPath)}/moskito/int/img/moskito.png" height="200">
                     <h1>MoSKito Inspect</h1>
                 </div>
 
