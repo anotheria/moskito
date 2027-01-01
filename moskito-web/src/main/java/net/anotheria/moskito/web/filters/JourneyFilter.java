@@ -1,9 +1,7 @@
 package net.anotheria.moskito.web.filters;
 
 import net.anotheria.moskito.core.calltrace.CurrentlyTracedCall;
-import net.anotheria.moskito.core.calltrace.NoTracedCall;
 import net.anotheria.moskito.core.calltrace.RunningTraceContainer;
-import net.anotheria.moskito.core.calltrace.TracedCall;
 import net.anotheria.moskito.core.config.MoskitoConfiguration;
 import net.anotheria.moskito.core.config.MoskitoConfigurationHolder;
 import net.anotheria.moskito.core.config.journey.JourneyConfig;
@@ -167,7 +165,10 @@ public class JourneyFilter implements Filter {
 		}
 
 		String url = "none";
-		if (record != null) {
+		//true if this filter started the traced call and has to end it. The filter can run nested, e.g. when it is
+		//declared in web.xml and in the web-fragment, or around the JourneyStarterFilter; only the outermost traces.
+		boolean callStartedHere = false;
+		if (record != null && !RunningTraceContainer.getCurrentlyTracedCall().callTraced()) {
 			url = req.getServletPath();
 			if (req.getPathInfo() != null)
 				url += req.getPathInfo();
@@ -200,23 +201,21 @@ public class JourneyFilter implements Filter {
 				}
 			}
 
-			if (startCall)
+			if (startCall) {
 				RunningTraceContainer.startTracedCall(record.getUseCaseName() + '-' + url);
+				//add the call when it starts, so the journey shows it while it is running, in the order the calls started.
+				journey.addCall((CurrentlyTracedCall) RunningTraceContainer.getCurrentlyTracedCall());
+				callStartedHere = true;
+			}
 		}
 		try {
 			//Removed reset call, cause the context gets reset at the end of the call in finally anyway, so its safe to assume that we have a new context.
 			//MoSKitoContext.get().reset();
 			chain.doFilter(sreq, sres);
 		} finally {
-			if (record != null) {
-				TracedCall last = RunningTraceContainer.endTrace();
-				if (last instanceof NoTracedCall) {
-					log.warn("Unexpectedly last is a NoTracedCall instead of CurrentlyTracedCall for " + url);
-				} else {
-					CurrentlyTracedCall finishedCall = (CurrentlyTracedCall) last;
-					finishedCall.setEnded();
-					journey.addCall(finishedCall);
-				}
+			if (callStartedHere) {
+				//ends the call, which was added to the journey when it started.
+				RunningTraceContainer.endTrace();
 
 				//removes the running use case to cleanup the thread local. Otherwise tomcat will be complaining...
 				RunningTraceContainer.cleanup();

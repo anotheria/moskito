@@ -5,6 +5,9 @@ _Please note that there is a [previous version of the ChangeLog here](https://co
 ## 5.1.1 - unreleased
 
 **Bug fixes:**
+* Journey calls appear in the journey when they start, not when they end, so a request that is still running (or hangs) is visible, and calls are listed in the order they started. Running calls are marked `running` in moskito-inspect, with the time they run so far. See https://github.com/anotheria/moskito/issues/253 and https://github.com/anotheria/moskito/issues/288
+  * `JourneyFilter` and `JourneyStarterFilter` trace a request only once when they run nested, e.g. when `JourneyFilter` is declared in `web.xml` in addition to the web-fragment. Before, the outer filter logged "Unexpectedly last is a NoTracedCall".
+  * A journey's calls are kept in a thread safe list, requests of the same session can run in parallel.
 * moskito-inspect no longer logs an error with a stack trace at startup when the container has no `/WEB-INF/lib` or `/META-INF` directory (embedded containers, Spring Boot, unexploded wars). The moskito version is then read from the `pom.properties` in the moskito-webui jar, so it is shown instead of `unknown`. See https://github.com/anotheria/moskito/issues/116
 
 ## 5.1.0 - 2027-01-01

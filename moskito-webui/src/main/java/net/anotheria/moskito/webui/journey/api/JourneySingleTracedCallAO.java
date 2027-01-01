@@ -13,6 +13,7 @@ public class JourneySingleTracedCallAO implements Serializable{
 	 * SerialVersionUID.
 	 */
 	private static final long serialVersionUID = -7395976748592447602L;
+	private boolean running;
 
 	/**
 	 * Name of the call. 
@@ -77,5 +78,16 @@ public class JourneySingleTracedCallAO implements Serializable{
 				", containedSteps=" + containedSteps +
 				", duration=" + duration +
 				'}';
+	}
+
+	/**
+	 * True if the call has not finished yet; its duration is the time it runs so far.
+	 */
+	public boolean isRunning() {
+		return running;
+	}
+
+	public void setRunning(boolean running) {
+		this.running = running;
 	}
 }

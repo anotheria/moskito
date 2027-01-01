@@ -2,7 +2,6 @@ package net.anotheria.moskito.web.filters;
 
 import net.anotheria.moskito.core.calltrace.CurrentlyTracedCall;
 import net.anotheria.moskito.core.calltrace.RunningTraceContainer;
-import net.anotheria.moskito.core.calltrace.TracedCall;
 import net.anotheria.moskito.core.journey.Journey;
 import net.anotheria.moskito.core.journey.JourneyManager;
 import net.anotheria.moskito.core.journey.JourneyManagerFactory;
@@ -60,7 +59,8 @@ public class JourneyStarterFilter implements Filter{
 		//add further possibilities to supply a journey name.
 
 
-		if (journeyName == null) {
+		//the JourneyFilter or another instance of this filter already traces this request.
+		if (journeyName == null || RunningTraceContainer.getCurrentlyTracedCall().callTraced()) {
 			filterChain.doFilter(servletRequest, servletResponse);
 			return;
 		}
@@ -89,12 +89,14 @@ public class JourneyStarterFilter implements Filter{
 		if (req.getQueryString()!=null)
 			url += '?' +req.getQueryString();
 		RunningTraceContainer.startTracedCall(record.getUseCaseName() + '-' + url);
+		//add the call when it starts, so the journey shows it while it is running, in the order the calls started.
+		journey.addCall((CurrentlyTracedCall) RunningTraceContainer.getCurrentlyTracedCall());
 
 		try{
 			filterChain.doFilter(servletRequest, servletResponse);
 		}finally{
-			TracedCall last = RunningTraceContainer.endTrace();
-			journey.addCall((CurrentlyTracedCall)last);
+			//ends the call, which was added to the journey when it started.
+			RunningTraceContainer.endTrace();
 
 			//removes the running use case to cleanup the thread local. Otherwise tomcat will be complaining...
 			RunningTraceContainer.cleanup();

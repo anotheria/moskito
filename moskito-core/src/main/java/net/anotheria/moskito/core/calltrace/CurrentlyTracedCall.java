@@ -74,9 +74,9 @@ public class CurrentlyTracedCall implements TracedCall, Serializable{
 	private final long createdNanos;
 
 	/**
-	 * End timestamp;
+	 * End timestamp, 0 while the call is running.
 	 */
-	private long endedNanos;
+	private volatile long endedNanos;
 
 	/**
 	 * Tags.
@@ -110,7 +110,7 @@ public class CurrentlyTracedCall implements TracedCall, Serializable{
 	/**
 	 * Creates a new sub step in current call.
 	 */
-	public TraceStep startStep(String call, IStatsProducer producer, String methodName){
+	public synchronized TraceStep startStep(String call, IStatsProducer producer, String methodName){
 		TraceStep last = current;
 		current = new TraceStep(call, producer, methodName);
 		//it actually happened in production, we are still investigating why, but this fix should at least prevent the NPE for now.
@@ -127,11 +127,11 @@ public class CurrentlyTracedCall implements TracedCall, Serializable{
 		return startStep(call, null, null);
 	}
 	
-	public void endStep(){
+	public synchronized void endStep(){
 		current = current.getParent();
 	}
 
-	public String getTrace(){
+	public synchronized String getTrace(){
 		return root.generateTrace();
 	}
 	
@@ -174,13 +174,33 @@ public class CurrentlyTracedCall implements TracedCall, Serializable{
 		this.tags = tags;
 	}
 
-	public void setEnded(){
+	/**
+	 * Marks the call as finished. Only the first call has an effect.
+	 */
+	public synchronized void setEnded(){
+		if (endedNanos != 0)
+			return;
 		endedNanos = System.nanoTime();
 		getRootStep().setDuration(getDurationNanos());
 	}
 
+	/**
+	 * Returns true while the call has not ended. Journeys contain their calls from the start, so readers see running
+	 * calls, whose steps are still added by the executing thread. Readers that walk the steps synchronize on the call,
+	 * as {@link #startStep(String, IStatsProducer, String)} and {@link #endStep()} do.
+	 * @return true if the call is running.
+	 */
+	public boolean isRunning() {
+		return endedNanos == 0;
+	}
+
+	/**
+	 * Returns the duration of the call, or the time it is running so far.
+	 * @return duration in nanoseconds.
+	 */
 	public long getDurationNanos() {
-		return endedNanos - createdNanos;
+		long end = endedNanos;
+		return (end == 0 ? System.nanoTime() : end) - createdNanos;
 	}
 
 	/**
@@ -188,7 +208,7 @@ public class CurrentlyTracedCall implements TracedCall, Serializable{
 	 *
 	 * @return the number of steps
 	 */
-	public int getNumberOfSteps() {
+	public synchronized int getNumberOfSteps() {
 		int result = 0;
 
 		final Queue<TraceStep> queue = new LinkedList<>();

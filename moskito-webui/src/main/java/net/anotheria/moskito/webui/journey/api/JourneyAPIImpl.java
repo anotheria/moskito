@@ -88,7 +88,10 @@ public class JourneyAPIImpl extends AbstractMoskitoAPIImpl implements  JourneyAP
 			b.setName(tracedCall.getName());
 			b.setDate(NumberUtils.makeISO8601TimestampString(tracedCall.getCreated()));
 			b.setContainedSteps(tracedCall.getNumberOfSteps());
-			b.setDuration(unit.transformNanos(tracedCall.getRootStep().getDuration()));
+			boolean running = tracedCall.isRunning();
+			b.setRunning(running);
+			//a running call has no root duration yet, show how long it runs so far.
+			b.setDuration(unit.transformNanos(running ? tracedCall.getDurationNanos() : tracedCall.getRootStep().getDuration()));
 			calls.add(b);
 		}
 
@@ -103,12 +106,20 @@ public class JourneyAPIImpl extends AbstractMoskitoAPIImpl implements  JourneyAP
 		if (useCase==null){
 			throw new IllegalArgumentException("UseCase is null in call "+unit);
 		}
+		//a running call gets new steps from its request thread, which synchronizes on the call.
+		synchronized (useCase) {
+			return mapTracedCallSteps(useCase, unit);
+		}
+	}
+
+	private TracedCallAO mapTracedCallSteps(CurrentlyTracedCall useCase, TimeUnit unit){
 
 		TraceStep root = useCase.getRootStep();
 		TracedCallAO ret = new TracedCallAO();
 		ret.setName(useCase.getName());
 		ret.setCreated(useCase.getCreated());
 		ret.setDate(NumberUtils.makeISO8601TimestampString(useCase.getCreated()));
+		ret.setRunning(useCase.isRunning());
 
 		//set tags
 		Map<String, String> tags = useCase.getTags();
@@ -204,9 +215,10 @@ public class JourneyAPIImpl extends AbstractMoskitoAPIImpl implements  JourneyAP
 				continue;
 			}
 			AnalyzedProducerCallsMapAO singleCallMap = new AnalyzedProducerCallsMapAO(tc.getName());
-			for (TraceStep step : tc.getRootStep().getChildren()){
-				addStep(step, singleCallMap, wrapper);
-
+			synchronized (tc) {
+				for (TraceStep step : tc.getRootStep().getChildren()){
+					addStep(step, singleCallMap, wrapper);
+				}
 			}
 			callsList.add(singleCallMap);
 		}
@@ -238,9 +250,10 @@ public class JourneyAPIImpl extends AbstractMoskitoAPIImpl implements  JourneyAP
 				continue;
 			}
 			AnalyzedProducerCallsMapAO singleCallMap = new AnalyzedProducerCallsMapAO(tc.getName());
-			for (TraceStep step : tc.getRootStep().getChildren()){
-				addMethodStep(step, singleCallMap, wrapper);
-
+			synchronized (tc) {
+				for (TraceStep step : tc.getRootStep().getChildren()){
+					addMethodStep(step, singleCallMap, wrapper);
+				}
 			}
 			callsList.add(singleCallMap);
 		}

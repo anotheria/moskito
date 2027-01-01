@@ -2,8 +2,8 @@ package net.anotheria.moskito.core.journey;
 
 import net.anotheria.moskito.core.calltrace.CurrentlyTracedCall;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * A monitoring journey at the runtime of recording.
@@ -43,11 +43,12 @@ public class Journey {
 		name = aName;
 		createdTimestamp = System.currentTimeMillis();
 		active = true;
-		tracedCalls = new ArrayList<>();
+		//calls are added by the request threads of the journey and read by the ui at the same time.
+		tracedCalls = new CopyOnWriteArrayList<>();
 	}
 	
 	/**
-	 * Adds a use case (call) to this session.
+	 * Adds a use case (call) to this session. Calls are added when they start, see {@link CurrentlyTracedCall#isRunning()}.
 	 * @param aTracedCall
 	 */
 	public void addCall(CurrentlyTracedCall aTracedCall){

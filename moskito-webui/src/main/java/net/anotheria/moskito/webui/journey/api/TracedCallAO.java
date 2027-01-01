@@ -13,6 +13,7 @@ public class TracedCallAO implements Serializable {
 	 * SerialVersionUID.
 	 */
 	private static final long serialVersionUID = 3749038158601947821L;
+	private boolean running;
 
 	/**
 	 * Name of the traced call.
@@ -87,5 +88,16 @@ public class TracedCallAO implements Serializable {
 
 	public void setTags(List<TagEntryAO> tags) {
 		this.tags = tags;
+	}
+
+	/**
+	 * True if the call has not finished yet; its duration is the time it runs so far.
+	 */
+	public boolean isRunning() {
+		return running;
+	}
+
+	public void setRunning(boolean running) {
+		this.running = running;
 	}
 }

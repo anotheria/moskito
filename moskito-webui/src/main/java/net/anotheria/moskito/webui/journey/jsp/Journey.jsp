@@ -43,7 +43,7 @@
                             </td>
                             <td>${e:html(tracedCall.date)}</td>
                             <td>${e:html(tracedCall.containedSteps)}</td>
-                            <td>${e:html(tracedCall.duration)}</td>
+                            <td>${e:html(tracedCall.duration)}<ano:iF test="${tracedCall.running}"> <i title="The call is still running, the duration is the time so far.">running</i></ano:iF></td>
 
                         </tr>
                     </ano:iterate>

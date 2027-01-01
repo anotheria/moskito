@@ -12,7 +12,7 @@
         <div class="box">
             <div class="box-title">
                 <h3 class="pull-left">
-                    <mos:deepLink  href="mskShowJourneys">Journeys</mos:deepLink > :: <mos:deepLink  href="mskShowJourney?pJourneyName=${e:url(journeyName)}">${e:html(journeyName)}</mos:deepLink >  :: ${e:html(tracedCall.name)}
+                    <mos:deepLink  href="mskShowJourneys">Journeys</mos:deepLink > :: <mos:deepLink  href="mskShowJourney?pJourneyName=${e:url(journeyName)}">${e:html(journeyName)}</mos:deepLink >  :: ${e:html(tracedCall.name)}<ano:iF test="${tracedCall.running}"> <i>(running, steps so far)</i></ano:iF>
                 </h3>
                 <div class="box-right-nav">
                     <a href="" class="tooltip-bottom" title="Help"><i class="fa fa-info-circle"></i></a>
