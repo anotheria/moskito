@@ -1,11 +1,12 @@
 package net.anotheria.moskito.webui.dashboards.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.util.StringUtils;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * TODO comment this class
@@ -13,7 +14,7 @@ import javax.servlet.http.HttpServletResponse;
  * @author lrosenberg
  * @since 12.08.16 21:44
  */
-public class DashboardRemoveChartAction extends BaseDashboardAction{
+public class DashboardRemoveChartAction extends BaseDashboardAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping actionMapping, HttpServletRequest request, HttpServletResponse response) throws Exception {
 

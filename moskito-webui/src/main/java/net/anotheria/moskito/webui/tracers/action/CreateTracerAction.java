@@ -1,10 +1,11 @@
 package net.anotheria.moskito.webui.tracers.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.net.URLEncoder;
 
 /**
@@ -13,7 +14,7 @@ import java.net.URLEncoder;
  * @author lrosenberg
  * @since 05.05.15 16:25
  */
-public class CreateTracerAction extends BaseTracersAction{
+public class CreateTracerAction extends BaseTracersAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping actionMapping, HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws Exception {
 		String producerId = httpServletRequest.getParameter(PARAM_PRODUCER_ID);

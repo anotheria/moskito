@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_0.xsd"
+        version="3.0">
+
+    <description>Context-specific output escaping for MoSKito Inspect pages.</description>
+    <tlib-version>1.0</tlib-version>
+    <short-name>e</short-name>
+    <uri>http://www.moskito.org/inspect/escape</uri>
+
+    <function>
+        <description>Escapes a value for HTML text and quoted HTML attribute values.</description>
+        <name>html</name>
+        <function-class>net.anotheria.moskito.webui.shared.tags.Escape</function-class>
+        <function-signature>java.lang.String html(java.lang.Object)</function-signature>
+    </function>
+
+    <function>
+        <description>Escapes a value for use inside a quoted JavaScript string literal (script blocks and on* attributes).</description>
+        <name>js</name>
+        <function-class>net.anotheria.moskito.webui.shared.tags.Escape</function-class>
+        <function-signature>java.lang.String js(java.lang.Object)</function-signature>
+    </function>
+
+    <function>
+        <description>Makes well-formed JSON safe to embed in a script block (escapes &lt; &gt; &amp; ' U+2028 U+2029).</description>
+        <name>json</name>
+        <function-class>net.anotheria.moskito.webui.shared.tags.Escape</function-class>
+        <function-signature>java.lang.String json(java.lang.Object)</function-signature>
+    </function>
+
+    <function>
+        <description>URL-encodes a value for use as a single query parameter value.</description>
+        <name>url</name>
+        <function-class>net.anotheria.moskito.webui.shared.tags.Escape</function-class>
+        <function-signature>java.lang.String url(java.lang.Object)</function-signature>
+    </function>
+
+</taglib>

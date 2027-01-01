@@ -3,16 +3,11 @@ package net.anotheria.moskito.core.counter;
 import net.anotheria.moskito.core.dynamic.OnDemandStatsProducer;
 import net.anotheria.moskito.core.stats.TimeUnit;
 import net.anotheria.moskito.core.stats.impl.IntervalRegistry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * TODO comment this class
- *
- * @author lrosenberg
- * @since 18.11.12 00:09
- */
+
 public class CounterStatsTest {
 	@Test public void createBusinessStatisticsCounterStat(){
 		CounterStats stats = new CounterStats("registrations");

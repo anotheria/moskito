@@ -149,7 +149,7 @@ public abstract class GenericMetrics implements IGenericMetrics {
 
     @Override
     public boolean isDoubleValue() {
-        return isRateMetric() || type == StatValueTypes.DOUBLE;
+        return isRateMetric() || type == StatValueTypes.DOUBLE || type == StatValueTypes.DOUBLE_LEVEL;
     }
 
     @Override
@@ -164,7 +164,8 @@ public abstract class GenericMetrics implements IGenericMetrics {
 
     @Override
     public boolean isLongValue() {
-        return !isRateMetric() && (type == StatValueTypes.LONG || type == StatValueTypes.DIFFLONG || type == StatValueTypes.COUNTER);
+        return !isRateMetric() && (type == StatValueTypes.LONG || type == StatValueTypes.DIFFLONG
+                || type == StatValueTypes.COUNTER || type == StatValueTypes.LEVEL);
     }
 
     @Override
@@ -175,8 +176,10 @@ public abstract class GenericMetrics implements IGenericMetrics {
             switch (type) {
                 case COUNTER:
                 case DIFFLONG:
+                case LEVEL:
                 case LONG: result = Long.parseLong(value); break;
                 case INT: result = Integer.parseInt(value); break;
+                case DOUBLE_LEVEL:
                 case DOUBLE: result = Double.parseDouble(value); break;
                 case STRING: result = value; break;
                 default: result = value;
@@ -195,8 +198,10 @@ public abstract class GenericMetrics implements IGenericMetrics {
         switch (type) {
             case COUNTER:
             case DIFFLONG:
+            case LEVEL:
             case LONG: result = value instanceof Long; break;
             case INT: result = value instanceof Integer; break;
+            case DOUBLE_LEVEL:
             case DOUBLE: result = value instanceof Double; break;
             case STRING: result = value instanceof String; break;
             default: result = false;

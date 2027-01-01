@@ -114,10 +114,12 @@ public class GenericStatsDecorator implements IDecorator<GenericStats> {
             } else {
                 switch (sValue.getType()) {
                     case DOUBLE:
+                    case DOUBLE_LEVEL:
                         ret.add(new DoubleValueAO(name, sValue.getValueAsDouble(interval)));
                         break;
                     case INT:
                     case LONG:
+                    case LEVEL:
                         ret.add(new LongValueAO(name, sValue.getValueAsLong(interval)));
                         break;
                     default:

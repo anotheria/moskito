@@ -94,11 +94,17 @@ public enum NaviItem {
 
 	MORE_LOADFACTORS("Loadfactors"),
 
+	MORE_TOPPRODUCERS("Top Producers"),
+
 	MORE_NOWRUNNING("Nowrunning"),
 	/**
 	 * Navi item for kill switch.
 	 */
-	MORE_KILLSWITCH("Kill Switch");
+	MORE_KILLSWITCH("Kill Switch"),
+
+	MORE_REMOTES("Remotes");
+
+
 	
 	/**
 	 * Caption of the navi item.

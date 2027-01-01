@@ -35,6 +35,7 @@
 package net.anotheria.moskito.core.stats.impl;
 
 import java.util.Collection;
+import java.util.function.LongSupplier;
 
 import net.anotheria.moskito.core.stats.DetailedStatValue;
 import net.anotheria.moskito.core.stats.IValueHolderFactory;
@@ -71,11 +72,56 @@ public class StatValueFactory {
 	 * @return the StatValue instance
 	 */
 	public static TypeAwareStatValue createStatValue(StatValueTypes aType, String aName, Interval[] aIntervals) {
-		IValueHolderFactory valueHolderFactory = StatValueTypeUtility.createValueHolderFactory(aType);
+		return createStatValue(aType, aName, aIntervals, StatValueTypeUtility.createValueHolderFactory(aType));
+	}
+
+	/**
+	 * Creates a {@link StatValueTypes#LONG} stat whose value at the start of each interval is provided dynamically.
+	 * Used for the min/max of an exactly tracked level (e.g. current requests), which has to start each interval at the
+	 * current level rather than at a constant default.
+	 *
+	 * @param aName the name of the value
+	 * @param aIntervals the intervals to be used
+	 * @param intervalStartValueSupplier supplies the value to carry into each new interval
+	 * @return the stat value
+	 */
+	public static TypeAwareStatValue createStatValue(String aName, Interval[] aIntervals,
+			LongSupplier intervalStartValueSupplier) {
+		return createStatValue(StatValueTypes.LONG, aName, aIntervals,
+				new IntervalStartValueHolderFactory(intervalStartValueSupplier));
+	}
+
+	/**
+	 * Creates the min of a sampled level (e.g. memory): the smallest value set within an interval, or the level itself
+	 * for an interval without values. Feed it with setValueAsLong, not with setValueIfLesserThanCurrent.
+	 *
+	 * @param aName the name of the value
+	 * @param aIntervals the intervals to be used
+	 * @param level the sampled level
+	 * @return the stat value
+	 */
+	public static TypeAwareStatValue createSampledMinStatValue(String aName, Interval[] aIntervals, LongSupplier level) {
+		return createStatValue(StatValueTypes.LONG, aName, aIntervals, new SampledExtremeValueHolderFactory(false, level));
+	}
+
+	/**
+	 * Creates the max of a sampled level (e.g. memory): the largest value set within an interval, or the level itself
+	 * for an interval without values. Feed it with setValueAsLong, not with setValueIfGreaterThanCurrent.
+	 *
+	 * @param aName the name of the value
+	 * @param aIntervals the intervals to be used
+	 * @param level the sampled level
+	 * @return the stat value
+	 */
+	public static TypeAwareStatValue createSampledMaxStatValue(String aName, Interval[] aIntervals, LongSupplier level) {
+		return createStatValue(StatValueTypes.LONG, aName, aIntervals, new SampledExtremeValueHolderFactory(true, level));
+	}
+
+	private static TypeAwareStatValue createStatValue(StatValueTypes aType, String aName, Interval[] aIntervals,
+			IValueHolderFactory valueHolderFactory) {
 		TypeAwareStatValue value = new TypeAwareStatValueImpl(aName, aType, valueHolderFactory);
-		// now we have to add the Intervals to the new value....
-		for (int i = 0; i < aIntervals.length; i++) {
-			value.addInterval(aIntervals[i]);
+		for (Interval interval : aIntervals) {
+			value.addInterval(interval);
 		}
 		return value;
 	}

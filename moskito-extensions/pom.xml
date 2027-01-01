@@ -3,18 +3,17 @@
   <parent>
         <groupId>net.anotheria</groupId>
         <artifactId>moskito</artifactId>
-        <version>3.2.7-SNAPSHOT</version>
+        <version>5.1.1-SNAPSHOT</version>
   </parent>
 
   <modelVersion>4.0.0</modelVersion>
   <artifactId>moskito-extensions</artifactId>
-  <version>3.2.7-SNAPSHOT</version>
+  <version>5.1.1-SNAPSHOT</version>
   <name>moskito extensions aggregator</name>
   <packaging>pom</packaging>
 
 	<modules>
 		<module>moskito-notification-providers</module>
-		<module>moskito-additional-producers</module>
 		<module>moskito-sampling-api</module>
         <module>moskito-disk-space-monitoring</module>
         <module>moskito-mongodb</module>

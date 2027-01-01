@@ -1,15 +1,10 @@
 package net.anotheria.moskito.webui.shared.api.filter;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * TODO comment this class
- *
- * @author lrosenberg
- * @since 20.04.15 11:27
- */
+
 public class MatchersTest {
 	@Test
 	public void testMatchersCreation(){

@@ -76,23 +76,24 @@ public class OSStats extends AbstractStats {
 
 	public OSStats(String aName,  Interval[] selectedIntervals){
 		super(aName);
-		openFiles = StatValueFactory.createStatValue(0, "openFiles", selectedIntervals);
-		maxOpenFiles = StatValueFactory.createStatValue(0, "maxOpenFiles", selectedIntervals); 
-		maxOpenFiles.setDefaultValueAsLong(Integer.MIN_VALUE);
-		maxOpenFiles.reset();
-		minOpenFiles = StatValueFactory.createStatValue(0, "minOpenFiles", selectedIntervals); 
-		minOpenFiles.setDefaultValueAsLong(Integer.MAX_VALUE);
-		minOpenFiles.reset();
+		//all values except processCpuTime are sampled levels, they have to survive an interval without a sample.
+		//the local is captured instead of the field, so the interval listeners don't keep the whole stats object alive.
+		StatValue openFilesLevel = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "openFiles", selectedIntervals);
+		openFiles = openFilesLevel;
+		//min and max start each interval at the last sampled value.
+		maxOpenFiles = StatValueFactory.createSampledMaxStatValue("maxOpenFiles", selectedIntervals, openFilesLevel::getValueAsLong);
+		minOpenFiles = StatValueFactory.createSampledMinStatValue("minOpenFiles", selectedIntervals, openFilesLevel::getValueAsLong);
 
-		maxSupportedOpenFiles = StatValueFactory.createStatValue(0, "minOpenFiles", selectedIntervals);
+		maxSupportedOpenFiles = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "maxSupportedOpenFiles", selectedIntervals);
+		//cpu time used within the interval, a real per-interval amount.
 		processCpuTime = StatValueFactory.createStatValue(StatValueTypes.DIFFLONG, "processCpuTime", selectedIntervals);
-		processTotalCpuTime = StatValueFactory.createStatValue(0L, "processTotalCpuTime", selectedIntervals);
-		freePhysicalMemory = StatValueFactory.createStatValue(0L, "freePhysicalMemory", selectedIntervals);
-		totalPhysicalMemory = StatValueFactory.createStatValue(0L, "totalPhysicalMemory", selectedIntervals);
-		processors = StatValueFactory.createStatValue(0, "processors", selectedIntervals);
+		processTotalCpuTime = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "processTotalCpuTime", selectedIntervals);
+		freePhysicalMemory = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "freePhysicalMemory", selectedIntervals);
+		totalPhysicalMemory = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "totalPhysicalMemory", selectedIntervals);
+		processors = StatValueFactory.createStatValue(StatValueTypes.LEVEL, "processors", selectedIntervals);
 
-		processCpuLoad = StatValueFactory.createStatValue(0d, "processCpuLoad", selectedIntervals);
-		systemCpuLoad = StatValueFactory.createStatValue(0d, "systemCpuLoad", selectedIntervals);
+		processCpuLoad = StatValueFactory.createStatValue(StatValueTypes.DOUBLE_LEVEL, "processCpuLoad", selectedIntervals);
+		systemCpuLoad = StatValueFactory.createStatValue(StatValueTypes.DOUBLE_LEVEL, "systemCpuLoad", selectedIntervals);
 
 		addStatValues(openFiles, maxOpenFiles, minOpenFiles, maxSupportedOpenFiles, processCpuTime, processTotalCpuTime, freePhysicalMemory, totalPhysicalMemory, processors, processCpuLoad, systemCpuLoad);
 		
@@ -184,8 +185,9 @@ public class OSStats extends AbstractStats {
 
 	public void update(int anOpenFiles, int aMaxOpenFiles, long aFreePhysicalMemorySize, long aTotalPhysicalMemorySize, long aProcessTime, int aProcessors, double aProcessCpuLoad, double aSystemCpuLoad){
 		openFiles.setValueAsInt(anOpenFiles);
-		maxOpenFiles.setValueIfGreaterThanCurrentAsInt(anOpenFiles);
-		minOpenFiles.setValueIfLesserThanCurrentAsInt(anOpenFiles);
+		//sampled min/max keep the extreme themselves.
+		maxOpenFiles.setValueAsLong(anOpenFiles);
+		minOpenFiles.setValueAsLong(anOpenFiles);
 		
 		maxSupportedOpenFiles.setValueAsInt(aMaxOpenFiles);
 		processTotalCpuTime.setValueAsLong(aProcessTime);

@@ -2,13 +2,13 @@
 
     <parent>
         <groupId>net.anotheria</groupId>
-		    <artifactId>moskito-integration</artifactId>
-        <version>3.2.7-SNAPSHOT</version>
+        <artifactId>moskito-integration</artifactId>
+        <version>5.1.1-SNAPSHOT</version>
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
     <artifactId>moskito-springboot2</artifactId>
-    <version>3.2.7-SNAPSHOT</version>
+    <version>5.1.1-SNAPSHOT</version>
     <name>moskito springboot 2 integration</name>
 
     <dependencies>
@@ -30,30 +30,31 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
-            <version>5.3.14</version>
+            <version>6.2.19</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
-            <version>2.6.2</version>
+            <version>3.5.16</version>
             <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot</artifactId>
-            <version>2.6.2</version>
+            <version>3.5.16</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
-            <version>2.6.2</version>
+            <version>3.5.16</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>javax.servlet-api</artifactId>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.1.0</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

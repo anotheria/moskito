@@ -12,9 +12,9 @@ import net.anotheria.moskito.webui.util.APILookupUtility;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class SignInAction implements Action {
 
@@ -60,6 +60,8 @@ public class SignInAction implements Action {
                 }
 
                 Cookie authCookie = new Cookie(AuthConstants.AUTH_COOKIE_NAME, encryptedAuthCookie);
+                authCookie.setHttpOnly(true);
+                authCookie.setSecure(req.isSecure());
                 authCookie.setMaxAge(AUTH_COOKIE_AGE);
                 res.addCookie(authCookie);
 

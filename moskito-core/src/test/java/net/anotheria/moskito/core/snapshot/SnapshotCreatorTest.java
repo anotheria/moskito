@@ -4,16 +4,10 @@ import net.anotheria.moskito.core.dynamic.OnDemandStatsProducer;
 import net.anotheria.moskito.core.dynamic.OnDemandStatsProducerException;
 import net.anotheria.moskito.core.predefined.ServiceStats;
 import net.anotheria.moskito.core.predefined.ServiceStatsFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * TODO comment this class
- *
- * @author lrosenberg
- * @since 30.09.12 15:30
- */
 public class SnapshotCreatorTest extends BaseSnapshotTest{
 	@Test public void testCreateSnapshot() throws OnDemandStatsProducerException {
 		OnDemandStatsProducer<ServiceStats> producer = setupProducer();

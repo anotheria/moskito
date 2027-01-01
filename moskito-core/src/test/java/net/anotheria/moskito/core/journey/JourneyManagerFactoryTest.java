@@ -1,15 +1,10 @@
 package net.anotheria.moskito.core.journey;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * TODO comment this class
- *
- * @author lrosenberg
- * @since 27.10.12 23:39
- */
+
 public class JourneyManagerFactoryTest {
 	@Test public void testFactory(){
 		JourneyManager manager = JourneyManagerFactory.getJourneyManager();

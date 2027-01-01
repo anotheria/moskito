@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
         %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
         %><!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns="http://www.w3.org/1999/html">
@@ -100,10 +100,10 @@
         <ano:iterate name="decorators" type="net.anotheria.moskito.webui.shared.bean.DecoratorExplanationBean" id="decorator">
             <div class="box">
                 <div class="box-title">
-                    <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse${decorator.decoratorNameForCss}"><i class="fa fa-caret-down"></i></a>
-                    <h3 class="pull-left">${decorator.name}</h3>
+                    <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse${e:html(decorator.decoratorNameForCss)}"><i class="fa fa-caret-down"></i></a>
+                    <h3 class="pull-left">${e:html(decorator.name)}</h3>
                 </div>
-                <div id="collapse${decorator.decoratorNameForCss}" class="box-content accordion-body collapse in">
+                <div id="collapse${e:html(decorator.decoratorNameForCss)}" class="box-content accordion-body collapse in">
 
 
                     <div class="table1fixed">
@@ -119,9 +119,9 @@
                             <ano:iterate name="decorator" property="captions" id="caption"
                                          type="net.anotheria.moskito.core.decorators.value.StatCaptionBean">
                                 <tr >
-                                    <td class="headcol">${caption.caption}</td>
-                                    <td>${caption.shortExplanation}</td>
-                                    <td>${caption.explanation}</td>
+                                    <td class="headcol">${e:html(caption.caption)}</td>
+                                    <td>${e:html(caption.shortExplanation)}</td>
+                                    <td>${e:html(caption.explanation)}</td>
                                 </tr>
                             </ano:iterate>
                             </tbody>

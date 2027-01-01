@@ -69,6 +69,20 @@
 
         <div class="box">
             <div class="box-title">
+                <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse-topproducers"><i class="fa fa-caret-down"></i></a>
+                <h3 class="pull-left">
+                    Top Producers.
+                </h3>
+            </div>
+            <div id="collapse-topproducers" class="box-content accordion-body collapse in">
+                <div class="paddner">
+                    <mos:deepLink href="mskTopProducers">The top producers</mos:deepLink> section ranks the producers that consume the most resources (requests, time, errors, error rate, max concurrent requests) over time, so you can spot optimization targets. The same ranking is exposed to LLMs via the MCP endpoint.
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-title">
                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse-plugins"><i class="fa fa-caret-down"></i></a>
                 <h3 class="pull-left">
                     Plugins.
@@ -91,6 +105,20 @@
             <div id="collapse-update" class="box-content accordion-body collapse in">
                 <div class="paddner">
                     <a href="mskUpdate">The update check</a> connects to maven central and displays the last available version of MoSKito, in case you should update. It calls this <a target="_blank" href="http://search.maven.org/solrsearch/select?q=a:%22moskito-webui%22&rows=20&wt=json">central url</a>.
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-title">
+                <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse" href="#collapse-remote"><i class="fa fa-caret-down"></i></a>
+                <h3 class="pull-left">
+                    Remotes.
+                </h3>
+            </div>
+            <div id="collapse-remote" class="box-content accordion-body collapse in">
+                <div class="paddner">
+                    <a href="mskShowRemotes">Edit remote moskito-core instances</a>. The 'remote' moskito-core instances are other VMs that are preconfigured via moskito-inspect.json and can be accessed from this UI. This is useful for distributed applications.
                 </div>
             </div>
         </div>

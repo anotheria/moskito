@@ -8,11 +8,12 @@ import net.anotheria.util.queue.IQueueWorker;
 import net.anotheria.util.queue.QueuedProcessor;
 import net.anotheria.util.queue.UnrecoverableQueueOverflowException;
 
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebFilter;
 import java.io.IOException;
 import java.net.InetAddress;
 
@@ -23,6 +24,7 @@ import java.net.InetAddress;
  * @author lrosenberg
  * @since 25.04.13 18:48
  */
+@WebFilter(asyncSupported = true)
 public class AsyncSourceTldFilter extends MoskitoFilter{
 	/**
 	 * Limit for the ip length. This limit is simple precaution in case someone is sending constructed source ip header

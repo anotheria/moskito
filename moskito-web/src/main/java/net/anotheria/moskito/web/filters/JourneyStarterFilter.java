@@ -6,15 +6,17 @@ import net.anotheria.moskito.core.calltrace.TracedCall;
 import net.anotheria.moskito.core.journey.Journey;
 import net.anotheria.moskito.core.journey.JourneyManager;
 import net.anotheria.moskito.core.journey.JourneyManagerFactory;
+import net.anotheria.moskito.core.journey.NoSuchJourneyException;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 /**
@@ -25,6 +27,7 @@ import java.io.IOException;
  * @author lrosenberg
  * @since 15.10.14 22:41
  */
+@WebFilter(asyncSupported = true)
 public class JourneyStarterFilter implements Filter{
 
 	/**
@@ -63,15 +66,23 @@ public class JourneyStarterFilter implements Filter{
 		}
 
 
-		//start journey
-		Journey journey = journeyManager.createJourney(journeyName);
-		HttpSession session = req.getSession(false);
+		Journey journey = null;
 		JourneyRecord record = new JourneyRecord(journeyName);
+		try{
+			journey = journeyManager.getJourney(journeyName);
+		}catch(NoSuchJourneyException e){
+//ok, journey doesn't exist, we have to create it.
+			journey = journeyManager.createJourney(journeyName);
+			//start journey
+			HttpSession session = req.getSession(false);
 
-		if (session!=null) {
-			session.setAttribute(JourneyFilter.SA_JOURNEY_RECORD, record);
+			if (session!=null) {
+				session.setAttribute(JourneyFilter.SA_JOURNEY_RECORD, record);
+			}
+
 		}
 
+		record = new JourneyRecord(journeyName);
 		String url = req.getServletPath();
 		if (req.getPathInfo()!=null)
 			url += req.getPathInfo();

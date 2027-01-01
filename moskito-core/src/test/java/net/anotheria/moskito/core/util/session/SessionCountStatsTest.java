@@ -3,10 +3,10 @@ package net.anotheria.moskito.core.util.session;
 
 import net.anotheria.moskito.core.stats.TimeUnit;
 import net.anotheria.moskito.core.stats.impl.IntervalRegistry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SessionCountStatsTest {
     @Test
@@ -42,6 +42,46 @@ public class SessionCountStatsTest {
         assertEquals(10, stats.getMaxSessionCount("default")); //max in  default we had was 10
         assertEquals(0, stats.getMinSessionCount("default")); //min in  default we had was 0
 
+    }
+
+    @Test
+    public void testCurrentSessionLevelCarriesAcrossIntervals(){
+        SessionCountStats stats = new SessionCountStats();
+        stats.notifySessionCreated();
+        stats.notifySessionCreated();
+
+        IntervalRegistry.getInstance().forceUpdateIntervalForTestingPurposes("1m");
+        assertEquals(2, stats.getCurrentSessionCount("1m"));
+
+        IntervalRegistry.getInstance().forceUpdateIntervalForTestingPurposes("1m");
+        assertEquals(2, stats.getCurrentSessionCount("1m"));
+
+        stats.notifySessionDestroyed();
+        IntervalRegistry.getInstance().forceUpdateIntervalForTestingPurposes("1m");
+        assertEquals(1, stats.getCurrentSessionCount("1m"));
+    }
+
+    @Test
+    public void testMinMaxStartAtCurrentLevelInQuietInterval(){
+        SessionCountStats stats = new SessionCountStats();
+        stats.notifySessionCreated();
+        stats.notifySessionCreated();
+        stats.notifySessionCreated();
+        IntervalRegistry.getInstance().forceUpdateIntervalForTestingPurposes("1m");
+
+        //an interval without any session activity, the 3 sessions are still open.
+        IntervalRegistry.getInstance().forceUpdateIntervalForTestingPurposes("1m");
+        assertEquals(3, stats.getCurrentSessionCount("1m"));
+        assertEquals(3, stats.getMinSessionCount("1m"), "min should start at the open sessions, not at MAX_VALUE");
+        assertEquals(3, stats.getMaxSessionCount("1m"), "max should start at the open sessions, not at MIN_VALUE");
+
+        stats.notifySessionDestroyed();
+        stats.notifySessionCreated();
+        stats.notifySessionCreated();
+        IntervalRegistry.getInstance().forceUpdateIntervalForTestingPurposes("1m");
+        assertEquals(4, stats.getCurrentSessionCount("1m"));
+        assertEquals(2, stats.getMinSessionCount("1m"));
+        assertEquals(4, stats.getMaxSessionCount("1m"));
     }
 
     @Test

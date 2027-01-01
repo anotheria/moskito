@@ -17,14 +17,15 @@ import net.anotheria.moskito.web.filters.caseextractor.FilterCaseExtractor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.HashMap;
@@ -38,6 +39,7 @@ import java.util.Map;
  * @author lrosenberg
  * @since 26.04.16 19:04
  */
+@WebFilter(asyncSupported = true)
 public class GenericMonitoringFilter implements Filter, IStatsProducer {
 	/**
 	 * Logger instance.
@@ -192,7 +194,9 @@ public class GenericMonitoringFilter implements Filter, IStatsProducer {
 		if (extractorNames != null && extractorNames.length>0){
 			for (String extractorName : extractorNames){
 				try {
-					FilterCaseExtractor extractor = (FilterCaseExtractor)Class.forName(extractorName).newInstance();
+					FilterCaseExtractor extractor = (FilterCaseExtractor)Class.forName(extractorName)
+							.getDeclaredConstructor()
+							.newInstance();
 					OnDemandStatsProducer<FilterStats> onDemandProducer = limit == -1 ?
 							new OnDemandStatsProducer<FilterStats>(extractor.getProducerId(), extractor.getCategory(), extractor.getSubsystem(), new FilterStatsFactory(getMonitoringIntervals())) :
 							new EntryCountLimitedOnDemandStatsProducer<FilterStats>(extractor.getProducerId(), extractor.getCategory(), extractor.getSubsystem(), new FilterStatsFactory(getMonitoringIntervals()), limit);
@@ -207,6 +211,8 @@ public class GenericMonitoringFilter implements Filter, IStatsProducer {
 						log.error("Can't create 'other' stats for limit excess", e);
 					}
 				} catch (ClassNotFoundException | IllegalAccessException | InstantiationException e) {
+					log.error("Can't load filter case extractor "+extractorName, e);
+				} catch (Exception e) {
 					log.error("Can't load filter case extractor "+extractorName, e);
 				}
 

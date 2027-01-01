@@ -1,16 +1,16 @@
 package net.anotheria.moskito.webui.shared.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
-import net.anotheria.maf.bean.FormBean;
 import net.anotheria.moskito.webui.shared.bean.NaviItem;
 import net.anotheria.moskito.webui.util.APILookupUtility;
 import net.anotheria.moskito.webui.util.ConnectivityMode;
 import net.anotheria.moskito.webui.util.RemoteInstance;
 import net.anotheria.moskito.webui.util.WebUIConfig;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * TODO comment this class
@@ -18,7 +18,7 @@ import javax.servlet.http.HttpServletResponse;
  * @author lrosenberg
  * @since 16.04.14 15:35
  */
-public class QuickConnectAction extends BaseMoskitoUIAction {
+public class QuickConnectAction extends BaseMoskitoUIAction implements StateChangingAction {
 
 	@Override
 	protected String getLinkToCurrentPage(HttpServletRequest req) {

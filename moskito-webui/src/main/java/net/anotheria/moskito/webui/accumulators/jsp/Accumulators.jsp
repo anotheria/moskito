@@ -1,6 +1,6 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="mos" uri="http://www.moskito.org/inspect/tags" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -12,7 +12,7 @@
     <ano:equal name="newAccumulatorAdded" value="true">
         <div class="alert alert-success alert-dismissable">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            Accumulator <ano:write name="newAccumulatorName"/> added!
+            Accumulator <ano:write name="newAccumulatorName" filter="true"/> added!
         </div>
     </ano:equal>
     <div class="content">
@@ -47,7 +47,7 @@
             <%-- accumulators colors data --%>
             <ano:present name="accumulatorsColors">
                 <script type="text/javascript">
-                    var accumulatorsColors = <ano:write name="accumulatorsColors"/>;
+                    var accumulatorsColors = ${e:json(accumulatorsColors)};
                 </script>
             </ano:present>
 
@@ -70,7 +70,7 @@
 
                          <ano:present name="thresholdGraphColors">
                              <ano:iterate name="thresholdGraphColors" type="net.anotheria.moskito.webui.util.ThresholdGraphColor" id="thresholdGraphColor">
-                                colors["<ano:write name="thresholdGraphColor" property="status"/>"] = "<ano:write name="thresholdGraphColor" property="color"/>";
+                                colors["${e:js(thresholdGraphColor.status)}"] = "${e:js(thresholdGraphColor.color)}";
                              </ano:iterate>
                          </ano:present>
 
@@ -94,7 +94,7 @@
 
                         <h3 class="pull-left chart-header">
                             <ano:iF test="${fn:length(accNames) eq 1}">
-                                ${accNames[0]}
+                                ${e:html(accNames[0])}
                             </ano:iF>
                             <ano:iF test="${fn:length(accNames) gt 1}">
                                 Combined charts
@@ -106,14 +106,14 @@
                             <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dLabel">
                                 <li><a href="" class="save_as">Screenshot</a></li>
                                 <ano:iF test="${chart.dashboardsToAdd != ''}">
-                                    <li><a onclick="addChart('${requestScope.accNamesConcat}','${requestScope.dashboards}')">Add to Dashboard</a></li>
+                                    <li><a onclick="addChart('${e:js(requestScope.accNamesConcat)}','${e:js(requestScope.dashboards)}')">Add to Dashboard</a></li>
                                 </ano:iF>
                             </ul>
                         </div>
                     </div>
                     <div id="collapse-chart" class="box-content accordion-body collapse in">
                         <div class="paddner">
-                            <div id="chart_accum${singleGraph.nameForJS}" class="accumulator-chart"></div>
+                            <div id="chart_accum${e:html(singleGraph.nameForJS)}" class="accumulator-chart"></div>
                         </div>
                     </div>
                 </div>
@@ -129,10 +129,10 @@
                         <div class="box" id="parentBox">
                             <div class="box-title">
                                 <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse"
-                                   href="#collapse-chart-${singleGraph.nameForJS}"><i class="fa fa-caret-down"></i></a>
+                                   href="#collapse-chart-${e:html(singleGraph.nameForJS)}"><i class="fa fa-caret-down"></i></a>
 
                                 <h3 class="pull-left chart-header">
-                                    ${singleGraph.name}
+                                    ${e:html(singleGraph.name)}
                                 </h3>
 
                                 <div class="box-right-nav dropdown">
@@ -140,7 +140,7 @@
                                     <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dLabel">
                                         <li><a href="" class="save_as">Screenshot</a></li>
                                         <ano:iF test="${chart.dashboardsToAdd != ''}">
-                                            <li><a onclick="addChart('${singleGraph.name}','${requestScope.dashboards}')">Add to Dashboard</a></li>
+                                            <li><a onclick="addChart('${e:js(singleGraph.name)}','${e:js(requestScope.dashboards)}')">Add to Dashboard</a></li>
                                         </ano:iF>
                                     </ul>
                                 </div>
@@ -152,10 +152,10 @@
                                             class="fa fa-angle-down"></i></a>
                                 </div>
                             </div>
-                            <div id="collapse-chart-${singleGraph.nameForJS}"
+                            <div id="collapse-chart-${e:html(singleGraph.nameForJS)}"
                                  class="box-content accordion-body collapse in">
                                 <div class="paddner">
-                                    <div id="chart_accum${singleGraph.nameForJS}" class="accumulator-chart"></div>
+                                    <div id="chart_accum${e:html(singleGraph.nameForJS)}" class="accumulator-chart"></div>
                                 </div>
                             </div>
                         </div>
@@ -186,7 +186,7 @@
 
                 // Many charts
                 if ('multipleGraphData' in window) {
-                    var names = '${accNames}'.slice(1, -1).split(', ');
+                    var names = '${e:js(accNames)}'.slice(1, -1).split(', ');
                     var containerSelectors = $('.accumulator-chart').map(function () {
                         return $(this).attr("id");
                     });
@@ -197,7 +197,7 @@
                             names: [names[index]],
                             data: graphData,
                             colors: accumulatorsColors,
-                            type: '<ano:write name="type"/>',
+                            type: '${e:js(type)}',
                             title: names[index],
                             dataType: 'datetime',
                             options: {
@@ -216,14 +216,14 @@
                 }
                 // One chart with one or more lines
                 else {
-                    var names = ('${singleGraph.name}' && ['${singleGraph.name}']) || '${accNames}'.slice(1, -1).split(', ');
+                    var names = ('${e:js(singleGraph.name)}' && ['${e:js(singleGraph.name)}']) || '${e:js(accNames)}'.slice(1, -1).split(', ');
 
                     var chartParams = {
-                        container: 'chart_accum${singleGraph.nameForJS}',
+                        container: 'chart_accum${e:js(singleGraph.nameForJS)}',
                         names: names,
                         data: data,
                         colors: accumulatorsColors,
-                        type: '<ano:write name="type"/>',
+                        type: '${e:js(type)}',
                         title: '',
                         dataType: 'datetime',
                         options: {
@@ -300,8 +300,8 @@
                         <ano:iterate id="acSet" name="accumulatorSetBeans"
                                      type="net.anotheria.moskito.webui.accumulators.bean.AccumulatorSetBean">
                             <tr>
-                                <td><a href="${acSet.link}">${acSet.name}</a></td>
-                                <td>${acSet.accumulatorNames}</td>
+                                <td><a href="${e:html(acSet.link)}">${e:html(acSet.name)}</a></td>
+                                <td>${e:html(acSet.accumulatorNames)}</td>
                             </tr>
                         </ano:iterate>
                         </tbody>
@@ -313,7 +313,7 @@
 
         <div class="box">
             <form action="" method="get">
-                <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
+                <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
                 <div class="box-title">
                     <a class="accordion-toggle tooltip-bottom" title="Close/Open" data-toggle="collapse"
                        href="#collapselist"><i class="fa fa-caret-down"></i></a>
@@ -344,17 +344,17 @@
                                      type="net.anotheria.moskito.webui.accumulators.api.AccumulatorDefinitionAO"
                                      id="accumulator" indexId="index">
                             <tr>
-                                <td><input type="checkbox" class="checktr" name="id_${accumulator.id}" value="set"
+                                <td><input type="checkbox" class="checktr" name="id_${e:html(accumulator.id)}" value="set"
                                            <ano:present
                                                    name="<%=\"id_\"+accumulator.getId()+\"_set\"%>">checked="checked"</ano:present>/>
                                 </td>
-                                <td><mos:deepLink  href="?id_${accumulator.id}=set">${accumulator.name}</mos:deepLink ></td>
-                                <td>${accumulator.path}</td>
-                                <td>${accumulator.numberOfValues}</td>
-                                <td>${accumulator.lastValueTimestamp}</td>
+                                <td><mos:deepLink  href="?id_${accumulator.id}=set">${e:html(accumulator.name)}</mos:deepLink ></td>
+                                <td>${e:html(accumulator.path)}</td>
+                                <td>${e:html(accumulator.numberOfValues)}</td>
+                                <td>${e:html(accumulator.lastValueTimestamp)}</td>
                                 <td class="actions-links">
                                     <a href="#mskAccumulatorDelete" data-toggle="modal"
-                                       data-target="#mskAccumulatorDelete" data-id="${accumulator.id}"
+                                       data-target="#mskAccumulatorDelete" data-id="${e:html(accumulator.id)}"
                                        class="action-icon delete-icon tooltip-bottom" title="Delete"><i
                                             class="fa fa-ban"></i></a>
                                     <mos:deepLink  href="?id_${accumulator.id}=set" class="action-icon show-icon tooltip-bottom"
@@ -437,7 +437,7 @@
 
     <script type="text/javascript">
         $('.actions-links').on('click', '.delete-icon', function () {
-            var dataid = $(this).attr('data-id');
+            var dataid = encodeURIComponent($(this).attr('data-id'));
             $('.accumulator-delete-confirm').attr("href", "mskAccumulatorDelete?pId=" + dataid);
         });
 

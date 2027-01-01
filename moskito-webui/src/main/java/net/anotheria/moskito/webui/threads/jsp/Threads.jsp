@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"%>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"%>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"%>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -31,22 +31,22 @@
                     <tbody>
                     <tr>
                         <td>Thread count:</td>
-                        <td>${info.threadCount}</td>
+                        <td>${e:html(info.threadCount)}</td>
                         <td>The current number of live threads including both daemon and non-daemon threads.</td>
                     </tr>
                     <tr>
                         <td>Daemon count:</td>
-                        <td>${info.daemonThreadCount}</td>
+                        <td>${e:html(info.daemonThreadCount)}</td>
                         <td>The current number of live daemon threads.</td>
                     </tr>
                     <tr>
                         <td>Peak:</td>
-                        <td>${info.peakThreadCount}</td>
+                        <td>${e:html(info.peakThreadCount)}</td>
                         <td>The peak live thread count since the Java virtual machine started or peak was reset.</td>
                     </tr>
                     <tr>
                         <td>Total started:</td>
-                        <td>${info.totalStarted}</td>
+                        <td>${e:html(info.totalStarted)}</td>
                         <td>The total number of threads created and also started since the Java virtual machine started.</td>
                     </tr>
                     </tbody>
@@ -77,27 +77,27 @@
                     <tbody>
                     <tr>
                         <td>CPU time supported:</td>
-                        <td><ano:write name="info" property="currentThreadCpuTimeSupported"/></td>
+                        <td><ano:write name="info" property="currentThreadCpuTimeSupported" filter="true"/></td>
                         <td>Does the Java virtual machine supports CPU time measurement for the current thread.</td>
                     </tr>
                     <tr>
                         <td>Contention monitoring supported:</td>
-                        <td><ano:write name="info" property="threadContentionMonitoringSupported"/></td>
+                        <td><ano:write name="info" property="threadContentionMonitoringSupported" filter="true"/></td>
                         <td>Does the Java virtual machine supports thread contention monitoring.</td>
                     </tr>
                     <tr>
                         <td>Contention monitoring enabled:</td>
-                        <td><ano:write name="info" property="threadContentionMonitoringEnabled"/></td>
+                        <td><ano:write name="info" property="threadContentionMonitoringEnabled" filter="true"/></td>
                         <td>Is thread contention monitoring enabled?</td>
                     </tr>
                     <tr>
                         <td>CPU Time supported:</td>
-                        <td><ano:write name="info" property="threadCpuTimeSupported"/></td>
+                        <td><ano:write name="info" property="threadCpuTimeSupported" filter="true"/></td>
                         <td>Does the Java virtual machine supports CPU time measurement for the current thread.</td>
                     </tr>
                     <tr>
                         <td>CPU Time enabled:</td>
-                        <td><ano:write name="info" property="threadCpuTimeEnabled"/></td>
+                        <td><ano:write name="info" property="threadCpuTimeEnabled" filter="true"/></td>
                         <td>Is thread CPU time measurement enabled?</td>
                     </tr>
                     </tbody>

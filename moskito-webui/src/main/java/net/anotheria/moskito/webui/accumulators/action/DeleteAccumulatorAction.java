@@ -1,15 +1,16 @@
 package net.anotheria.moskito.webui.accumulators.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Deletes a single accumulator.
  */
-public class DeleteAccumulatorAction extends BaseAccumulatorsAction{
+public class DeleteAccumulatorAction extends BaseAccumulatorsAction implements StateChangingAction {
 
     @Override
     public ActionCommand execute(ActionMapping mapping, HttpServletRequest req, HttpServletResponse res) throws Exception {

@@ -4,12 +4,12 @@
 	<parent>
 		<groupId>net.anotheria</groupId>
 		<artifactId>parent</artifactId>
-		<version>2.15</version>
+		<version>4.6</version>
 	</parent>
 
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>moskito</artifactId>
-	<version>3.2.7-SNAPSHOT</version>
+	<version>5.1.1-SNAPSHOT</version>
 	<name>MoSKito</name>
 	<description>MoSKito, the open source java monitoring</description>
 	<packaging>pom</packaging>
@@ -25,14 +25,16 @@
 	</modules>
 
 	<properties>
-		<jersey-version>2.38</jersey-version>
-        <source-version>1.8</source-version>
-        <target-version>1.8</target-version>
-		<aspectj.version>1.8.7</aspectj.version>
-		<aspectj-maven-plugin.version>1.8</aspectj-maven-plugin.version>
-		<aspectj-maven-plugin.complianceLevel>1.8</aspectj-maven-plugin.complianceLevel>
+		<jersey-version>3.1.12</jersey-version>
+        <source-version>17</source-version>
+        <target-version>17</target-version>
+		<aspectj.version>1.9.27</aspectj.version>
+		<aspectj-maven-plugin.version>1.17.1</aspectj-maven-plugin.version>
+		<aspectj-maven-plugin.complianceLevel>17</aspectj-maven-plugin.complianceLevel>
 		<moskito-webui-version>${project.version}</moskito-webui-version>
-		<distributeme.version>2.5.1</distributeme.version>
+		<distributeme.version>4.1.0</distributeme.version>
+		<mcp-sdk.version>2.2.1</mcp-sdk.version>
+		<jackson.version>2.21.10</jackson.version>
 		<moskitoplugins-version>1.0.0-SNAPSHOT</moskitoplugins-version>
 	</properties>
 
@@ -47,47 +49,42 @@
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>configureme</artifactId>
-				<version>2.5.1</version>
+				<version>4.1.1</version>
 			</dependency>
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>ano-util</artifactId>
-				<version>2.2.0</version>
+				<version>4.0.10</version>
 			</dependency>
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>ano-comm</artifactId>
-				<version>2.1.0</version>
+				<version>4.0.0</version>
 			</dependency>
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>ano-maf</artifactId>
-				<version>3.0.0</version>
+				<version>4.1.0</version>
 			</dependency>
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>ano-tags</artifactId>
-				<version>2.1.1</version>
+				<version>4.0.1</version>
 			</dependency>
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>ano-plass</artifactId>
-				<version>2.1.6</version>
+				<version>4.1.1</version>
 			</dependency>
 			<dependency>
 				<groupId>net.anotheria</groupId>
 				<artifactId>ano-prise</artifactId>
-				<version>2.2.1</version>
-			</dependency>
-			<dependency>
-				<groupId>net.anotheria</groupId>
-				<artifactId>ano-net</artifactId>
-				<version>2.1.0</version>
+				<version>4.1.0</version>
 			</dependency>
 			<dependency>
 				<groupId>commons-codec</groupId>
 				<artifactId>commons-codec</artifactId>
-				<version>1.5</version>
+				<version>1.23.0</version>
 			</dependency>
 			<dependency>
 				<groupId>org.aspectj</groupId>
@@ -102,7 +99,26 @@
 			<dependency>
 				<groupId>com.google.code.gson</groupId>
 				<artifactId>gson</artifactId>
-				<version>2.8.9</version>
+				<version>2.15.0</version>
+			</dependency>
+			<!-- aligns the jackson modules pulled in by jersey and the mcp sdk (built against 2.21) -->
+			<dependency>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>${jackson.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!-- model context protocol -->
+			<dependency>
+				<groupId>io.modelcontextprotocol.sdk</groupId>
+				<artifactId>mcp-core</artifactId>
+				<version>${mcp-sdk.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.modelcontextprotocol.sdk</groupId>
+				<artifactId>mcp-json-jackson2</artifactId>
+				<version>${mcp-sdk.version}</version>
 			</dependency>
 			<!-- jersey -->
 			<dependency>
@@ -148,6 +164,11 @@
 			</dependency>
 			-->
 			<dependency>
+				<groupId>jakarta.xml.bind</groupId>
+				<artifactId>jakarta.xml.bind-api</artifactId>
+				<version>4.0.6</version>
+			</dependency>
+			<dependency>
 				<groupId>org.hamcrest</groupId>
 				<artifactId>hamcrest-all</artifactId>
 				<version>1.3</version>
@@ -155,11 +176,34 @@
 			<dependency>
 				<groupId>org.mockito</groupId>
 				<artifactId>mockito-core</artifactId>
-				<version>1.10.19</version>
+				<version>5.25.0</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
 	<build>
+		<plugins>
+		        <plugin>
+		            <groupId>org.apache.maven.plugins</groupId>
+		            <artifactId>maven-pmd-plugin</artifactId>
+		            <version>3.28.0</version>
+		            <configuration>
+		                <rulesets>
+		                    <ruleset>/rulesets/java/quickstart.xml</ruleset>
+		                </rulesets>
+				    <failOnViolation>false</failOnViolation>
+				    <format>html</format>
+		            </configuration>
+		            <executions>
+		                <execution>
+		                    <phase>site</phase>
+		                    <goals>
+		                        <goal>check</goal>
+		                        <goal>pmd</goal>
+		                    </goals>
+		                </execution>
+		            </executions>
+		        </plugin>
+		    </plugins>
 		<pluginManagement>
 			<plugins>
 				<plugin>

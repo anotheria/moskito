@@ -1,19 +1,14 @@
 package net.anotheria.moskito.sql.callingAspect;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * TODO comment this class
- *
- * @author lrosenberg
- * @since 15.11.18 10:28
- */
+
 public class ConnectionCallAspectTest {
 
-	@Before
+	@BeforeEach
 	public void init(){
 		System.setProperty("JUNITTEST", String.valueOf(true));
 	}

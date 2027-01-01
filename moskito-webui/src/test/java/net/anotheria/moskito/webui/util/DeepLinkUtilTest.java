@@ -1,18 +1,16 @@
 package net.anotheria.moskito.webui.util;
 
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpSession;
 import net.anotheria.moskito.webui.MoSKitoWebUIContext;
-import org.junit.Before;
-import org.junit.Test;
-
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpSessionContext;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test {@link DeepLinkUtil} class
@@ -23,7 +21,7 @@ public class DeepLinkUtilTest {
      * Sets HttpSession mock in call context.
      * Otherwise {@link APILookupUtility#setCurrentConnectivityMode(ConnectivityMode)} thrown NullPointerException
      */
-    @Before
+    @BeforeEach
     public void setupWebUiContext(){
         MoSKitoWebUIContext.getCallContext().setCurrentSession(
                 new HttpSessionMock()
@@ -174,19 +172,10 @@ public class DeepLinkUtilTest {
             return 0;
         }
 
-        @Override
-        public HttpSessionContext getSessionContext() {
-            return null;
-        }
 
         @Override
         public Object getAttribute(String name) {
             return attributes.get(name);
-        }
-
-        @Override
-        public Object getValue(String name) {
-            return null;
         }
 
         @Override
@@ -195,27 +184,12 @@ public class DeepLinkUtilTest {
         }
 
         @Override
-        public String[] getValueNames() {
-            return new String[0];
-        }
-
-        @Override
         public void setAttribute(String name, Object value) {
             attributes.put(name, value);
         }
 
         @Override
-        public void putValue(String name, Object value) {
-
-        }
-
-        @Override
         public void removeAttribute(String name) {
-
-        }
-
-        @Override
-        public void removeValue(String name) {
 
         }
 
@@ -228,6 +202,7 @@ public class DeepLinkUtilTest {
         public boolean isNew() {
             return false;
         }
+
     }
 
 }

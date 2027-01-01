@@ -32,10 +32,12 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 			throw new AssertionError("Unsupported type: " + svType);
 		}
 
-		this.sum = StatValueFactory.createStatValue(svType, "sum" + aName, this.values.keySet());
+		StatValueTypes aggregateType = StatValueTypes.LEVEL.equals(svType) ? StatValueTypes.LONG
+				: StatValueTypes.DOUBLE_LEVEL.equals(svType) ? StatValueTypes.DOUBLE : svType;
+		this.sum = StatValueFactory.createStatValue(aggregateType, "sum" + aName, this.values.keySet());
 		this.count = StatValueFactory.createStatValue(StatValueTypes.LONG, "count" + aName, this.values.keySet());
-		this.min = StatValueFactory.createStatValue(svType, "min" + aName, this.values.keySet());
-		this.max = StatValueFactory.createStatValue(svType, "max" + aName, this.values.keySet());
+		this.min = StatValueFactory.createStatValue(aggregateType, "min" + aName, this.values.keySet());
+		this.max = StatValueFactory.createStatValue(aggregateType, "max" + aName, this.values.keySet());
 
 		this.setMinMaxDefaultValues();
 
@@ -45,7 +47,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 		StatValueTypes svType = this.getType();
 
 		if (StatValueTypes.LONG.equals(svType) || StatValueTypes.COUNTER.equals(svType)
-				|| StatValueTypes.DIFFLONG.equals(svType)) {
+				|| StatValueTypes.LEVEL.equals(svType) || StatValueTypes.DIFFLONG.equals(svType)) {
 
 			this.max.setDefaultValueAsLong(Long.MIN_VALUE);
 			this.min.setDefaultValueAsLong(Long.MAX_VALUE);
@@ -56,7 +58,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 			this.min.setDefaultValueAsInt(Integer.MAX_VALUE);
 		}
 
-		if (StatValueTypes.DOUBLE.equals(svType)) {
+		if (StatValueTypes.DOUBLE.equals(svType) || StatValueTypes.DOUBLE_LEVEL.equals(svType)) {
 			this.max.setDefaultValueAsDouble(Double.MIN_VALUE);
 			this.min.setDefaultValueAsDouble(Double.MAX_VALUE);
 		}
@@ -78,7 +80,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 		StatValueTypes svType = this.getType();
 
 		if (StatValueTypes.LONG.equals(svType) || StatValueTypes.COUNTER.equals(svType)
-				|| StatValueTypes.DIFFLONG.equals(svType)) {
+				|| StatValueTypes.LEVEL.equals(svType) || StatValueTypes.DIFFLONG.equals(svType)) {
 
 			long longVal = this.absoluteValue.getCurrentValueAsLong();
 			this.max.setValueIfGreaterThanCurrentAsLong(longVal);
@@ -89,7 +91,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 			this.max.setValueIfGreaterThanCurrentAsInt(intVal);
 		}
 
-		if (StatValueTypes.DOUBLE.equals(svType)) {
+		if (StatValueTypes.DOUBLE.equals(svType) || StatValueTypes.DOUBLE_LEVEL.equals(svType)) {
 			double doubleVal = this.absoluteValue.getCurrentValueAsDouble();
 			this.max.setValueIfGreaterThanCurrentAsDouble(doubleVal);
 		}
@@ -99,7 +101,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 		StatValueTypes svType = this.getType();
 
 		if (StatValueTypes.LONG.equals(svType) || StatValueTypes.COUNTER.equals(svType)
-				|| StatValueTypes.DIFFLONG.equals(svType)) {
+				|| StatValueTypes.LEVEL.equals(svType) || StatValueTypes.DIFFLONG.equals(svType)) {
 
 			long longVal = this.absoluteValue.getCurrentValueAsLong();
 			this.min.setValueIfLesserThanCurrentAsLong(longVal);
@@ -110,7 +112,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 			this.min.setValueIfLesserThanCurrentAsInt(intVal);
 		}
 
-		if (StatValueTypes.DOUBLE.equals(svType)) {
+		if (StatValueTypes.DOUBLE.equals(svType) || StatValueTypes.DOUBLE_LEVEL.equals(svType)) {
 			double doubleVal = this.absoluteValue.getCurrentValueAsDouble();
 			this.min.setValueIfLesserThanCurrentAsDouble(doubleVal);
 		}
@@ -121,7 +123,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 		StatValueTypes svType = this.getType();
 
 		if (StatValueTypes.LONG.equals(svType) || StatValueTypes.COUNTER.equals(svType)
-				|| StatValueTypes.DIFFLONG.equals(svType)) {
+				|| StatValueTypes.LEVEL.equals(svType) || StatValueTypes.DIFFLONG.equals(svType)) {
 
 			long longVal = this.absoluteValue.getCurrentValueAsLong();
 			this.sum.increaseByLong(longVal);
@@ -132,7 +134,7 @@ public class DetailedTypeAwareStatValueImpl extends TypeAwareStatValueImpl imple
 			this.sum.increaseByInt(intVal);
 		}
 
-		if (StatValueTypes.DOUBLE.equals(svType)) {
+		if (StatValueTypes.DOUBLE.equals(svType) || StatValueTypes.DOUBLE_LEVEL.equals(svType)) {
 			double doubleVal = this.absoluteValue.getCurrentValueAsDouble();
 			this.sum.increaseByDouble(doubleVal);
 		}

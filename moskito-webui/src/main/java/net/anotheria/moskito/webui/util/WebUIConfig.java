@@ -30,6 +30,11 @@ public class WebUIConfig {
 	private AuthConfig authentication = new AuthConfig();
 
 	/**
+	 * Cross-site request forgery protection of state-changing actions.
+	 */
+	private CsrfConfig csrfProtection = new CsrfConfig();
+
+	/**
 	 * List of remote instances. Remote instances are only active if mode is remote.
 	 */
 	private RemoteInstance[] remotes = new RemoteInstance[0];
@@ -41,7 +46,7 @@ public class WebUIConfig {
 	private ConcurrentMap<String, Boolean> remotesKeys;
 
 	/**
-	 * Synchronized list of remote intances. Created from remote instances configured list.
+	 * Synchronized list of remote instances. Created from remote instances configured list.
 	 */
 	@DontConfigure
 	private List<RemoteInstance> remotesSynced;
@@ -118,12 +123,30 @@ public class WebUIConfig {
 			remotesSynced.add(newRemoteInstance);
 	}
 
+	public void removeRemote(String key) {
+		remotesKeys.remove(key);
+		for (int i=0; i<remotesSynced.size(); i++){
+			if (remotesSynced.get(i).getSelectKey().equals(key)){
+				remotesSynced.remove(i);
+				return;
+			}
+		}
+	}
+
 	public AuthConfig getAuthentication() {
 		return authentication;
 	}
 
 	public void setAuthentication(AuthConfig authentication) {
 		this.authentication = authentication;
+	}
+
+	public CsrfConfig getCsrfProtection() {
+		return csrfProtection;
+	}
+
+	public void setCsrfProtection(CsrfConfig csrfProtection) {
+		this.csrfProtection = csrfProtection;
 	}
 
 	public boolean isBetaMode() {

@@ -2,10 +2,10 @@ package net.anotheria.moskito.webui.shared.tags;
 
 import net.anotheria.moskito.webui.util.DeepLinkUtil;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.tagext.DynamicAttributes;
-import javax.servlet.jsp.tagext.SimpleTagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.tagext.DynamicAttributes;
+import jakarta.servlet.jsp.tagext.SimpleTagSupport;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.util.HashMap;
@@ -49,11 +49,11 @@ public class DeepLinkTag extends SimpleTagSupport implements DynamicAttributes {
         // Begin `a` open tag
         out.print("<a ");
         // Adding href attribute to tag
-        out.print("href='" + getHref() + "' ");
+        out.print("href='" + Escape.html(getHref()) + "' ");
 
         // Adding all other attributes
         for (Map.Entry<String, Object> attribute : attributes.entrySet())
-            out.print(attribute.getKey() + "='" + attribute.getValue() + "' ");
+            out.print(attribute.getKey() + "='" + Escape.html(attribute.getValue()) + "' ");
 
         // Closing open `a` tag.
         out.print(">");

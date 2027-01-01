@@ -20,8 +20,8 @@ import net.anotheria.moskito.webui.threshold.bean.ThresholdStatusBean;
 import net.anotheria.moskito.webui.util.WebUIConfig;
 import net.anotheria.util.StringUtils;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -49,19 +49,19 @@ public class ShowDashboardAction extends BaseDashboardAction {
 	public ActionCommand execute(ActionMapping actionMapping, HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 		String dashboardName = getSelectedDashboard(request);
-		Boolean gaugesPresent = false;
-		Boolean chartsPresent = false;
-		Boolean thresholdsPresent = false;
-		Boolean producersPresent = false;
+		boolean gaugesPresent = false;
+        boolean chartsPresent = false;
+        boolean thresholdsPresent = false;
+        boolean producersPresent = false;
 
 		Map<String, GraphDataBean> graphData = new HashMap<>();
 
 		//set default values, allow to exit previously.
-		request.setAttribute("gaugesPresent", gaugesPresent);
-		request.setAttribute("chartsPresent", chartsPresent);
-		request.setAttribute("thresholdsPresent", thresholdsPresent);
-		request.setAttribute("producersPresent", producersPresent);
-		request.setAttribute("showHelp", !(gaugesPresent || chartsPresent || thresholdsPresent || producersPresent));
+		request.setAttribute("gaugesPresent", false);
+		request.setAttribute("chartsPresent", false);
+		request.setAttribute("thresholdsPresent", false);
+		request.setAttribute("producersPresent", false);
+		request.setAttribute("showHelp", true);
 
 
 		if (dashboardName==null)
@@ -112,7 +112,7 @@ public class ShowDashboardAction extends BaseDashboardAction {
 
 			Map<String, List<GuardConfig>> thresholds = new LinkedHashMap<>();
 			for (DashboardChartAO dashboardChartAO : dashboard.getCharts()) {
-				thresholds.put(dashboardChartAO.getCaption(), getTresholdConfig(dashboardChartAO));
+				thresholds.put(dashboardChartAO.getCaption(), getThresholdConfig(dashboardChartAO));
 			}
 
 			request.setAttribute("thresholdsGraph", thresholds);
@@ -136,7 +136,7 @@ public class ShowDashboardAction extends BaseDashboardAction {
 		request.setAttribute("widgets", widgets);
 
 		// Setting possible dashboard names where producer can be added
-		request.setAttribute("dashboardNames", org.apache.commons.lang.StringUtils.join(getDashboardAPI().getDashboardNames(), ','));
+		request.setAttribute("dashboardNames", org.apache.commons.lang3.StringUtils.join(getDashboardAPI().getDashboardNames(), ','));
 
 		//maybe the value has changed.
 		request.setAttribute("gaugesPresent", gaugesPresent);
@@ -156,7 +156,7 @@ public class ShowDashboardAction extends BaseDashboardAction {
 		return actionMapping.success();
 	}
 
-	private List<GuardConfig> getTresholdConfig(DashboardChartAO dashboardChartAO) {
+	private List<GuardConfig> getThresholdConfig(DashboardChartAO dashboardChartAO) {
 		List<GuardConfig> guardConfigs = new ArrayList<>();
 
 		if (dashboardChartAO.getChart().getSingleGraphAOs().size() == 1) {

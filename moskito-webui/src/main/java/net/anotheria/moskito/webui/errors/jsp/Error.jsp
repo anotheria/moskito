@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -14,7 +14,7 @@
         <div class="box">
             <div class="box-title">
                 <h3 class="pull-left">
-                    Caught errors for ${clazz}.
+                    Caught errors for ${e:html(clazz)}.
                 </h3>
             </div>
             <div class="box-content">
@@ -35,13 +35,13 @@
                                     <i class="minus">–</i><i class="plus">+</i><i class="vline"></i>
                                 </div>
                             </td>
-                            <td>${ce.date}</td>
-                            <td>${ce.message}</td>
+                            <td>${e:html(ce.date)}</td>
+                            <td>${e:html(ce.message)}</td>
                             <td>
                                 <ul class="tags-list tags-inline">
                                     <ano:iterate id="tag" name="ce" property="tags">
                                         <li>
-                                            <span class="tag-name"><ano:write name="tag" property="tagName"/>: </span><ano:write name="tag" property="tagValue"/>
+                                            <span class="tag-name"><ano:write name="tag" property="tagName" filter="true"/>: </span><ano:write name="tag" property="tagValue" filter="true"/>
                                         </li>
                                     </ano:iterate>
                                 </ul>
@@ -51,7 +51,7 @@
                             <td colspan="4">
                                 <ul>
                                     <ano:iterate name="ce" property="elements" id="element" type="java.lang.StackTraceElement">
-                                        <li>${element}</li>
+                                        <li>${e:html(element)}</li>
                                     </ano:iterate>
                                 </ul>
                             </td>

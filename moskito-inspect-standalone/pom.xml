@@ -3,16 +3,16 @@
 	<parent>
 		<groupId>net.anotheria</groupId>
 		<artifactId>moskito</artifactId>
-		<version>3.2.7-SNAPSHOT</version>
+		<version>5.1.1-SNAPSHOT</version>
 	</parent>
 
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>moskito-inspect-standalone</artifactId>
-	<version>3.2.7-SNAPSHOT</version>
+	<version>5.1.1-SNAPSHOT</version>
 	<name>MoSKito Inspect Standalone Application</name>
 	<packaging>war</packaging>
   <properties>
-    <swagger-ui.version>3.17.0</swagger-ui.version>
+    <swagger-ui.version>5.9.0</swagger-ui.version>
   </properties>
 
   <dependencies>
@@ -42,6 +42,12 @@
             <artifactId>moskito-inspect-jersey</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <!-- MCP interface, only enabled if a key is provided via MOSKITO_MCP_KEY -->
+        <dependency>
+            <groupId>net.anotheria</groupId>
+            <artifactId>moskito-inspect-mcp</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <!-- needed for mailgun provider, if you want to change the recipient edit moskito.json -->
         <dependency>
             <groupId>net.anotheria</groupId>
@@ -59,11 +65,11 @@
             <version>${project.version}</version>
         </dependency>
 
-		<dependency>
-		    <groupId>javax.servlet</groupId>
-		    <artifactId>javax.servlet-api</artifactId>
-			<scope>provided</scope>
-		</dependency>
+      <dependency>
+          <groupId>jakarta.servlet</groupId>
+          <artifactId>jakarta.servlet-api</artifactId>
+          <scope>provided</scope>
+      </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -86,14 +92,18 @@
             <artifactId>moskito-php</artifactId>
             <version>${project.version}</version>
         </dependency>
-
-	</dependencies>
+      <dependency>
+          <groupId>jakarta.servlet.jsp.jstl</groupId>
+          <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+          <version>3.0.2</version>
+      </dependency>
+  </dependencies>
 
 	<build>
 		<plugins>
 			<plugin>
 				<artifactId>maven-war-plugin</artifactId>
-				<version>2.1</version>
+				<version>3.5.1</version>
 				<configuration>
 					<warName>moskito</warName>
 					<webResources>

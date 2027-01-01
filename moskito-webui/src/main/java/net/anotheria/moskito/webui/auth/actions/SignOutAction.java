@@ -5,9 +5,9 @@ import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 import net.anotheria.moskito.webui.auth.AuthConstants;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class SignOutAction implements Action {
 
@@ -21,6 +21,8 @@ public class SignOutAction implements Action {
 
         req.getSession().removeAttribute(AuthConstants.AUTH_SESSION_ATTR_NAME);
         Cookie authCookie = new Cookie(AuthConstants.AUTH_COOKIE_NAME, "");
+        authCookie.setHttpOnly(true);
+        authCookie.setSecure(req.isSecure());
         authCookie.setMaxAge(0);
         res.addCookie(authCookie);
 

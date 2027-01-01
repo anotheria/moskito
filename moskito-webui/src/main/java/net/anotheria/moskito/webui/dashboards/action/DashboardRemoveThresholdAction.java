@@ -1,10 +1,11 @@
 package net.anotheria.moskito.webui.dashboards.action;
 
+import net.anotheria.moskito.webui.shared.csrf.StateChangingAction;
 import net.anotheria.maf.action.ActionCommand;
 import net.anotheria.maf.action.ActionMapping;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * TODO comment this class
@@ -12,7 +13,7 @@ import javax.servlet.http.HttpServletResponse;
  * @author lrosenberg
  * @since 12.08.16 23:16
  */
-public class DashboardRemoveThresholdAction extends BaseDashboardAction{
+public class DashboardRemoveThresholdAction extends BaseDashboardAction implements StateChangingAction {
 	@Override
 	public ActionCommand execute(ActionMapping actionMapping, HttpServletRequest request, HttpServletResponse response) throws Exception {
 

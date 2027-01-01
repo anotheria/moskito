@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8"	session="true"
         %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
         %><!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns="http://www.w3.org/1999/html">
@@ -11,7 +11,7 @@
     <ano:equal name="newThresholdAdded" value="true">
         <div class="alert alert-success alert-dismissable">
             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            Threshold <ano:write name="newThresholdName"/> added!
+            Threshold <ano:write name="newThresholdName" filter="true"/> added!
         </div>
     </ano:equal>
     <div class="content">
@@ -43,13 +43,13 @@
                     <tbody>
                     <ano:iterate name="loadfactors" type="net.anotheria.moskito.webui.loadfactors.api.LoadFactorAO" id="loadfactor" indexId="index">
                     <tr>
-                        <td>${loadfactor.name}</td>
-                        <td>${loadfactor.ratioAsString}</td>
-                        <td>${loadfactor.metric}</td>
-                        <td>${loadfactor.interval}</td>
-                        <td>${loadfactor.leftDescription}</td>
-                        <td>${loadfactor.rightDescription}</td>
-                        <td>${loadfactor.ratioDescription}</td>
+                        <td>${e:html(loadfactor.name)}</td>
+                        <td>${e:html(loadfactor.ratioAsString)}</td>
+                        <td>${e:html(loadfactor.metric)}</td>
+                        <td>${e:html(loadfactor.interval)}</td>
+                        <td>${e:html(loadfactor.leftDescription)}</td>
+                        <td>${e:html(loadfactor.rightDescription)}</td>
+                        <td>${e:html(loadfactor.ratioDescription)}</td>
                         <td>&nbsp;</td>
                     </tr>
                     </ano:iterate>
@@ -116,7 +116,7 @@
     <script type="text/javascript">
         $(function () {
             $('.actions-links').on('click','.delete-icon', function() {
-                var dataid = $(this).attr('data-id');
+                var dataid = encodeURIComponent($(this).attr('data-id'));
                 $('.threshold-delete-confirm').attr("href", "mskThresholdDelete?pId=" + dataid);
             });
 

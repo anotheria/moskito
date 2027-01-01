@@ -23,11 +23,23 @@ public enum StatValueTypes {
 	 */
 	STRING,
 	/**
-	 * Counter is similar to long, except that they do not get resetted on interval update.
+	 * A long value that is not reset on interval updates. Behaves exactly like {@link #LEVEL}; despite its name it is
+	 * not a per-interval count (that is {@link #LONG}).
+	 * @deprecated use {@link #LEVEL} instead.
 	 */
+	@Deprecated
 	COUNTER,
 	/**
 	 * This is a type used in CPU Counter. It doesn't keep an absolute long value, but rather the diff to previous value.
 	 */
-	DIFFLONG;
+	DIFFLONG,
+	/**
+	 * A long-valued gauge whose current level is retained across interval updates.
+	 */
+	LEVEL,
+	/**
+	 * A double-valued gauge whose current level is retained across interval updates, the double counterpart of
+	 * {@link #LEVEL}.
+	 */
+	DOUBLE_LEVEL;
 }

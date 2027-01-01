@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -16,7 +16,7 @@
                 </h3>
             </div>
             <div id="collapse1" class="box-content accordion-body collapse in">
-                <pre class="prettyprint linenums"><code class="language-js"><ano:write name="configstring"/></code></pre>
+                <pre class="prettyprint linenums"><code class="language-js"><ano:write name="configstring" filter="true"/></code></pre>
             </div>
         </div>
 
@@ -29,7 +29,7 @@
                     </h3>
                 </div>
                 <div id="collapse2" class="box-content accordion-body collapse in">
-                    <pre class="prettyprint linenums"><code class="language-js"><ano:write name="remoteConfig"/></code></pre>
+                    <pre class="prettyprint linenums"><code class="language-js"><ano:write name="remoteConfig" filter="true"/></code></pre>
                 </div>
             </div>
         </ano:present>
@@ -42,7 +42,7 @@
                 </h3>
             </div>
             <div id="collapse3" class="box-content accordion-body collapse in">
-                <pre class="prettyprint linenums"><code class="language-js"><ano:iterate name="thresholdsStrings" id="t"><ano:write name="t"/></ano:iterate></code></pre>
+                <pre class="prettyprint linenums"><code class="language-js"><ano:iterate name="thresholdsStrings" id="t"><ano:write name="t" filter="true"/></ano:iterate></code></pre>
             </div>
         </div>
 
@@ -56,19 +56,19 @@
             <div id="collapse5" class="box-content accordion-body collapse in">
                 <dl class="dl-horizontal pull-left">
                     <dt>producerChartWidth:</dt>
-                    <dd>${config.producerChartWidth}</dd>
+                    <dd>${e:html(config.producerChartWidth)}</dd>
                     <dt>producerChartHeight:</dt>
-                    <dd>${config.producerChartHeight}</dd>
+                    <dd>${e:html(config.producerChartHeight)}</dd>
                     <dt>connectivityMode:</dt>
-                    <dd>${config.connectivityMode}</dd>
+                    <dd>${e:html(config.connectivityMode)}</dd>
                     <dt>usageMode:</dt>
-                    <dd>${config.usageMode}</dd>
+                    <dd>${e:html(config.usageMode)}</dd>
                 </dl>
                 <div class="paddner">
                     <b>Remotes:</b>
                     <ul>
                         <ano:iterate id="remote" type="net.anotheria.moskito.webui.util.RemoteInstance" name="config" property="remotes">
-                            <li>${remote}</li>
+                            <li>${e:html(remote)}</li>
                         </ano:iterate>
                     </ul>
                 </div>

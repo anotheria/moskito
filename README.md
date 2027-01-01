@@ -3,13 +3,13 @@
 # What is MoSKito?
 
 [![Join the chat at https://gitter.im/anotheria/moskito](https://badges.gitter.im/anotheria/moskito.svg)](https://gitter.im/anotheria/moskito?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/net.anotheria/moskito/badge.svg)](https://maven-badges.herokuapp.com/maven-central/net.anotheria/moskito)
+[![MvnRepository](https://badges.mvnrepository.com/badge/net.anotheria/moskito-core/badge.svg?label=MvnRepository)](https://mvnrepository.com/artifact/net.anotheria/moskito-core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
 
 MoSKito is an open source system for monitoring performance and behavior of Java web applications.
 
-### [moskito.org](http://moskito.org) | [Documentation](https://confluence.opensource.anotheria.net/display/MSK/Home) | [Blog](https://anotheria.net/blog/category/msk/)
+### [moskito.org](http://moskito.org) | [Documentation](https://github.com/anotheria/moskito/wiki) | [Blog](https://anotheria.net/blog/category/msk/)
 
 # What the Project does?
 This Project is the heart of MoSKito system. It's what you need to fully monitor a single-node (one JVM) application: collect performance data, view, analyse and store some of it.
@@ -76,7 +76,7 @@ Setup & integrate
 **Enjoy!**
 
 
-# [ChangeLog](https://confluence.opensource.anotheria.net/display/MSK/Change+Log)
+# [ChangeLog](CHANGELOG.md)
 
 # License
 

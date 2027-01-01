@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true"%><%@
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true"%><%@
         taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"%><%@
         page isELIgnored="false" %>
 <div class="modal fade" id="chart" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
@@ -9,7 +9,7 @@
                 <h4 class="modal-title">Title</h4>
             </div>
             <div class="modal-body">
-                <div id="chart_div" style="width: ${config.producerChartWidth}px; height: ${config.producerChartHeight}px;"></div>
+                <div id="chart_div" style="width: ${e:html(config.producerChartWidth)}px; height: ${e:html(config.producerChartHeight)}px;"></div>
             </div>
             <div class="modal-footer">
                 <div class="text-center">

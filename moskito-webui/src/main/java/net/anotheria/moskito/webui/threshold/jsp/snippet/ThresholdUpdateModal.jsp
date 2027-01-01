@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true"%>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true"%>
 <%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"%>
 
 <script type="text/javascript">
@@ -77,7 +77,7 @@
             <input type="hidden" name="statName"/>
             <input type="hidden" name="valueName"/>
             <input type="hidden" name="pId"/>
-            <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
+            <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
 
             <div class="modal-content">
                 <div class="modal-header">

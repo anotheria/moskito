@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true" %>
 <%@ taglib prefix="ano" uri="http://www.anotheria.net/ano-tags" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -10,7 +10,7 @@
         <div class="box">
             <div class="box-title">
                 <h3 class="pull-left">
-                    MBeans (${mbeansCount})
+                    MBeans (${e:html(mbeansCount)})
                 </h3>
                 <div class="box-right-nav">
                     <a href="" class="tooltip-bottom" title="Help"><i class="fa fa-info-circle"></i></a>
@@ -33,13 +33,13 @@
                     <tbody>
                         <ano:iterate name="mbeans" type="net.anotheria.moskito.webui.shared.api.MBeanWrapperAO" id="mbean" indexId="index">
                             <tr data-level="0">
-                                <td><div><i class="minus">–</i><i class="plus">+</i>${mbean.domain}</div></td>
-                                <td>${mbean.type}</td>
-                                <td class="wrap">${mbean.description}</td>
-                                <td>${mbean.className}</td>
-                                <td>${mbean.attributesCount}</td>
-                                <td>${mbean.operationsCount}</td>
-                                <td>${mbean.canonicalName}</td>
+                                <td><div><i class="minus">–</i><i class="plus">+</i>${e:html(mbean.domain)}</div></td>
+                                <td>${e:html(mbean.type)}</td>
+                                <td class="wrap">${e:html(mbean.description)}</td>
+                                <td>${e:html(mbean.className)}</td>
+                                <td>${e:html(mbean.attributesCount)}</td>
+                                <td>${e:html(mbean.operationsCount)}</td>
+                                <td>${e:html(mbean.canonicalName)}</td>
                             </tr>
                             <ano:greaterThan name="mbean" property="attributesCount" value="0">
                                 <tr data-level="1" class="treegrid-parent">
@@ -59,10 +59,10 @@
                                             <tbody>
                                                 <ano:iterate id="info" name="mbean" property="attributes" type="net.anotheria.moskito.webui.shared.api.MBeanAttributeWrapperAO" indexId="index2">
                                                     <tr>
-                                                        <td>${info.name}</td>
-                                                        <td>${info.type}</td>
-                                                        <td class="wrap">${info.value}</td>
-                                                        <td class="wrap">${info.description}</td>
+                                                        <td>${e:html(info.name)}</td>
+                                                        <td>${e:html(info.type)}</td>
+                                                        <td class="wrap">${e:html(info.value)}</td>
+                                                        <td class="wrap">${e:html(info.description)}</td>
                                                         <td><ano:equal name="info" property="readable" value="true">+</ano:equal></td>
                                                         <td><ano:equal name="info" property="writable" value="true">+</ano:equal></td>
                                                     </tr>

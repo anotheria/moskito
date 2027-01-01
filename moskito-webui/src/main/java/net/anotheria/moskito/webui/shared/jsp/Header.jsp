@@ -1,11 +1,11 @@
-<%@ page language="java" contentType="text/html;charset=UTF-8" session="true"
+<%@ taglib uri="http://www.moskito.org/inspect/escape" prefix="e" %><%@ page language="java" contentType="text/html;charset=UTF-8" session="true"
     %><%@ taglib uri="http://www.anotheria.net/ano-tags" prefix="ano"
-    %><%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="core"
+    %><%@ taglib uri="jakarta.tags.core" prefix="core"
     %><%@ page isELIgnored="false" %>
 <%@ taglib uri="http://www.moskito.org/inspect/tags" prefix="mos" %>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>${title}</title>
+    <title>${e:html(title)}</title>
     <link type="text/css" rel="stylesheet" rev="stylesheet" href="../moskito/ext/bootstrap-3.1.1/css/bootstrap.css" />
     <link type="text/css" rel="stylesheet" rev="stylesheet" href="../moskito/ext/custom-scrollbar/jquery.mCustomScrollbar.css" />
     <link type="text/css" rel="stylesheet" href="../moskito/ext/font-awesome-4.7.0/css/font-awesome.min.css" />
@@ -47,7 +47,7 @@
     <link type="text/css" rel="stylesheet" rev="stylesheet" href="../moskito/ext/jquery.qtip2-3.0.3/jquery.qtip.min.css" />
 </head>
 
-<body class="status-${systemStatusColor}<ano:notEmpty name="isNavMenuCollapsed"><ano:iF test="${isNavMenuCollapsed}"> aside-collapse</ano:iF></ano:notEmpty>">
+<body class="status-${e:html(systemStatusColor)}<ano:notEmpty name="isNavMenuCollapsed"><ano:iF test="${isNavMenuCollapsed}"> aside-collapse</ano:iF></ano:notEmpty>">
 <ano:define name="moskito.CurrentUnit" property="unitName" id="currentUnit" toScope="page" type="java.lang.String"/>
 <!-- currently for handle select only -->
 <script type="text/javascript" src="../moskito/ext/jquery-1.10.2/jquery-1.10.2.min.js"></script>
@@ -63,8 +63,8 @@
         // Generating data for stat value charts, where key is graph jsVariableName and values: chart caption and array of chart values
         var graphData = {
             <ano:iterate type="net.anotheria.moskito.webui.shared.bean.GraphDataBean" id="graph" name="graphDatas">
-            "<ano:write name="graph" property="jsVariableName"/>": {
-                caption: "<ano:write name="graph" property="caption"/>",
+            "${e:js(graph.jsVariableName)}": {
+                caption: "${e:js(graph.caption)}",
                 values: <ano:write name="graph" property="jsArrayValue"/>
             },
             </ano:iterate>
@@ -91,8 +91,8 @@
             <div class="form-group">
                 <select class="select2 select2-offscreen" data-placeholder="Interval" onchange="handleSelect(this)">
                     <ano:iterate name="intervals" id="interval" type="net.anotheria.moskito.webui.shared.api.IntervalInfoAO">
-                        <option value="${linkToCurrentPage}&amp;pInterval=${interval.name}" ${interval.name==requestScope.currentInterval ? "selected" : ""}>
-                            <ano:write name="interval" property="name"/>
+                        <option value="${e:html(linkToCurrentPage)}&amp;pInterval=${e:html(interval.name)}" ${interval.name==requestScope.currentInterval ? "selected" : ""}>
+                            <ano:write name="interval" property="name" filter="true"/>
                         </option>
                     </ano:iterate>
                 </select>
@@ -100,15 +100,15 @@
             <div class="form-group">
                 <select class="select2 select2-offscreen" data-placeholder="Unit" onchange="handleSelect(this)">
                 <ano:iterate name="units" id="unit" type="net.anotheria.moskito.webui.shared.bean.UnitBean">
-                    <option value="${linkToCurrentPage}&amp;pUnit=${unit.unitName}" ${unit.unitName.equals(currentUnit) ? "selected" : ""}>
-                        ${unit.unitName}
+                    <option value="${e:html(linkToCurrentPage)}&amp;pUnit=${e:html(unit.unitName)}" ${unit.unitName.equals(currentUnit) ? "selected" : ""}>
+                        ${e:html(unit.unitName)}
                     </option>
                 </ano:iterate>
                 </select>
             </div>
         </form>
 
-        <span class="header-inform">Interval age: ${currentIntervalUpdateAge} | Server: ${servername} | Connection: ${connection}</span>
+        <span class="header-inform">Interval age: ${e:html(currentIntervalUpdateAge)} | Server: ${e:html(servername)} | Connection: ${e:html(connection)}</span>
 
         <ul class="nav navbar-nav pull-right">
             <%-- removing autoreload feature for now, we can readd it later --%>
@@ -117,9 +117,9 @@
             <li class="dropdown">
                 <a data-toggle="dropdown" href="#">Export</a>
                 <ul class="dropdown-menu" role="menu" aria-labelledby="dLabel">
-                    <li><a target="_blank" href="<ano:write name="linkToCurrentPageAsXml"/>&amp;pForward=xml">XML</a></li>
-                    <li><a target="_blank" href="<ano:write name="linkToCurrentPageAsJson"/>&amp;pForward=json">JSON</a></li>
-                    <li><a target="_blank" href="<ano:write name="linkToCurrentPageAsCsv"/>&amp;pForward=csv">CSV</a></li>
+                    <li><a target="_blank" href="<ano:write name="linkToCurrentPageAsXml" filter="true"/>&amp;pForward=xml">XML</a></li>
+                    <li><a target="_blank" href="<ano:write name="linkToCurrentPageAsJson" filter="true"/>&amp;pForward=json">JSON</a></li>
+                    <li><a target="_blank" href="<ano:write name="linkToCurrentPageAsCsv" filter="true"/>&amp;pForward=csv">CSV</a></li>
                 </ul>
             </li>
             </ano:equal>
@@ -188,7 +188,7 @@
                 <mos:deepLink href="mskDashboard" title="Dashboards" class="sidebar-tooltip-right">Dashboards<i class="fa fa-tachometer"></i></mos:deepLink>
                 <ul class="nav sub-menu">
                     <ano:iterate name="dashboardsMenuItems" id="item">
-                        <li ${requestScope.selectedDashboard == item.name ? "class=\"active\"" : ""}><mos:deepLink href="mskDashboard?dashboard=${item.urlParameter}" title="${item.name}" class="sidebar-tooltip-right">${item.name} <i class="fa fa-tachometer"></i></mos:deepLink></li>
+                        <li ${requestScope.selectedDashboard == item.name ? "class=\"active\"" : ""}><mos:deepLink href="mskDashboard?dashboard=${item.urlParameter}" title="${item.name}" class="sidebar-tooltip-right">${e:html(item.name)} <i class="fa fa-tachometer"></i></mos:deepLink></li>
                     </ano:iterate>
                     <li><mos:deepLink href="#CreateDashboard" data-toggle="modal" data-target="#CreateDashboard" title="New Dashboard" class="sidebar-tooltip-right">New Dashboard <i class="fa fa-plus new-dashboard-sign"></i></mos:deepLink></li>
                 </ul>
@@ -222,7 +222,7 @@
             <li class="active"><mos:deepLink href="mskTracers" title="Tracers" class="sidebar-tooltip-right">Tracers <i class="fa fa-binoculars"></i></mos:deepLink></li>
             <ul class="nav sub-menu">
                 <ano:iterate id="subMenuElement" name="tracerSubmenuNames">
-                    <li <%--${currentSubNaviItem.isSelected("threads_list") ? "class=\"active\"" : ""} --%>><mos:deepLink href="mskTracer?pTracerId=${subMenuElement}" title="${subMenuElement}" class="sidebar-tooltip-right">${subMenuElement} <i class="fa fa-arrow-circle-right"></i></mos:deepLink></li>
+                    <li <%--${currentSubNaviItem.isSelected("threads_list") ? "class=\"active\"" : ""} --%>><mos:deepLink href="mskTracer?pTracerId=${e:url(subMenuElement)}" title="${subMenuElement}" class="sidebar-tooltip-right">${e:html(subMenuElement)} <i class="fa fa-arrow-circle-right"></i></mos:deepLink></li>
                 </ano:iterate>
             </ul>
         </ano:equal>
@@ -236,7 +236,7 @@
             <li class="active"><mos:deepLink href="mskPlugins" title="Plugins" class="sidebar-tooltip-right">Plugins <i class="fa fa-plug"></i></mos:deepLink></li>
             <ul class="nav sub-menu">
             <ano:iterate name="pluginsForNavi" id="plugin">
-                <li <ano:equal name="plugin" property="webSelected" value="true">class="active"</ano:equal>><mos:deepLink href="${plugin.navigationEntryAction}" title="${plugin.subNaviItemText}" class="sidebar-tooltip-right">${plugin.subNaviItemText} <i class="fa fa-${plugin.subNaviItemIcon}"></i></mos:deepLink></li>
+                <li <ano:equal name="plugin" property="webSelected" value="true">class="active"</ano:equal>><mos:deepLink href="${plugin.navigationEntryAction}" title="${plugin.subNaviItemText}" class="sidebar-tooltip-right">${e:html(plugin.subNaviItemText)} <i class="fa fa-${e:html(plugin.subNaviItemIcon)}"></i></mos:deepLink></li>
             </ano:iterate>
             </ul>
 
@@ -261,7 +261,8 @@
                 <li ${currentSubNaviItem.isSelected("more_loadfactors")  ? "class=\"active\"" : ""}><mos:deepLink href="mskLoadFactors" title="Load Factors" class="sidebar-tooltip-right">Load Factors  <i class="fa fa-asterisk"></i></mos:deepLink></li>
                 <li ${currentSubNaviItem.isSelected("more_nowrunning")  ? "class=\"active\"" : ""}><mos:deepLink href="mskNowRunning" title="Entry Points" class="sidebar-tooltip-right">Now Running  <i class="fa fa-location-arrow"></i></mos:deepLink></li>
                 <li ${currentSubNaviItem.isSelected("more_killswitch")  ? "class=\"active\"" : ""}><mos:deepLink href="mskKillSwitch" title="Kill Switch" class="sidebar-tooltip-right">Kill Switch  <i class="fa fa-cog"></i></mos:deepLink></li>
-                <%--<li ${currentSubNaviItem.isSelected("more_plugins") ? "class=\"active\"" : ""}><a href="mskPlugins" title="Plugins" class="sidebar-tooltip-right">Plugins <i class="fa fa-cloud"></i></a></li>--%>
+                <li ${currentSubNaviItem.isSelected("more_remotes") ? "class=\"active\"" : ""}><a href="mskShowRemotes" title="Remotes" class="sidebar-tooltip-right">Remotes <i class="fa fa-cloud"></i></a></li>
+                <li ${currentSubNaviItem.isSelected("more_topproducers") ? "class=\"active\"" : ""}><a href="mskTopProducers" title="Top Producers" class="sidebar-tooltip-right">Top Producers <i class="fa fa-arrow-up"></i></a></li>
             </ul>
         </li>
         </ano:equal>
@@ -290,8 +291,8 @@
         <select class="select2 select2-offscreen" data-placeholder="Select category" onchange="handleSelect(this)">
             <option></option>
             <ano:iterate name="categories" id="category" type="net.anotheria.moskito.webui.producers.api.UnitCountAO">
-                <option value="mskShowProducersByCategory?pCategory=${category.unitName}" ${category.unitName==requestScope.currentCategory ? "selected" : ""}>
-                ${category.unitName} (${category.unitCount})
+                <option value="mskShowProducersByCategory?pCategory=${e:url(category.unitName)}" ${category.unitName==requestScope.currentCategory ? "selected" : ""}>
+                ${e:html(category.unitName)} (${e:html(category.unitCount)})
                 </option>
             </ano:iterate>
         </select>
@@ -299,15 +300,15 @@
         <select class="select2 select2-offscreen" data-placeholder="Select subsystem" onchange="handleSelect(this)">
             <option></option>
             <ano:iterate name="subsystems" id="subsystem" type="net.anotheria.moskito.webui.producers.api.UnitCountAO">
-                <option value="mskShowProducersBySubsystem?pSubsystem=${subsystem.unitName}" ${subsystem.unitName==requestScope.currentSubsystem ? "selected" : ""}>
-                        ${subsystem.unitName} (${subsystem.unitCount})
+                <option value="mskShowProducersBySubsystem?pSubsystem=${e:url(subsystem.unitName)}" ${subsystem.unitName==requestScope.currentSubsystem ? "selected" : ""}>
+                        ${e:html(subsystem.unitName)} (${e:html(subsystem.unitCount)})
                 </option>
             </ano:iterate>
         </select>
 
         <form name="Filter" action="mskShowAllProducers" method="GET">
-            <input type="text" name="pNameFilter" value="${nameFilter}" class="form-control" placeholder="Filter by name">
-            <input type="hidden" name="remoteConnection" value="${remoteLink}"/>
+            <input type="text" name="pNameFilter" value="${e:html(nameFilter)}" class="form-control" placeholder="Filter by name">
+            <input type="hidden" name="remoteConnection" value="${e:html(remoteLink)}"/>
         </form>
     </div>
     </ano:equal>
@@ -317,7 +318,7 @@
         <form name="SelectServer" action="mskSelectServer" method="GET">
             <select class="select2 select2-offscreen" data-placeholder="Select Server" onchange="handleSelect(this)">
                 <ano:iterate name="connectivityOptions" id="option" type="net.anotheria.moskito.webui.shared.bean.LabelValueBean">
-                    <option value="mskSelectServer?pTargetServer=${option.value}" ${option.value==requestScope.selectedConnectivity ? "selected" : ""}>${option.label}</option>
+                    <option value="mskSelectServer?pTargetServer=${e:url(option.value)}" ${option.value==requestScope.selectedConnectivity ? "selected" : ""}>${e:html(option.label)}</option>
                 </ano:iterate>
             </select>
         </form>

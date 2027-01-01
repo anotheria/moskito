@@ -5,9 +5,10 @@ import org.configureme.annotations.ConfigureMe;
 
 
 /**
- * Configuration class for authorization in moskito-inspect
+ * Configuration class for authorization in moskito-inspect, configured as {@code "@authentication"} in
+ * {@code moskito-inspect.json}. Nested configureme objects only get their fields set with {@code allfields = true}.
  */
-@ConfigureMe
+@ConfigureMe(allfields = true)
 @SuppressFBWarnings(value = {"EI_EXPOSE_REP2", "EI_EXPOSE_REP"},
         justification = "This is the way configureme works, it provides beans for access")
 public class AuthConfig {

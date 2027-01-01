@@ -54,7 +54,7 @@ public abstract class GenericStats<T extends IGenericMetrics> extends AbstractSt
 
     /**
      * Get 'neverUpdated' status of this GenericStats.
-     * @return <tt>false</tt> until first values update and <tt>true</tt> - after.
+     * @return false until first values update and true - after.
      */
     public boolean isNeverUpdated() {
         return neverUpdated;
@@ -112,10 +112,12 @@ public abstract class GenericStats<T extends IGenericMetrics> extends AbstractSt
             StatValue stat = getMonitoredStatValue(metric);
             switch (metric.getType()) {
                 case INT: stat.setValueAsInt(Integer.class.cast(value)); break;
+                case DOUBLE_LEVEL:
                 case DOUBLE: stat.setValueAsDouble(Double.class.cast(value)); break;
                 case STRING: stat.setValueAsString(value.toString()); break;
                 case COUNTER:
                 case DIFFLONG:
+                case LEVEL:
                 case LONG: stat.setValueAsLong(Long.class.cast(value));break;
                 default: stat.setValueAsString(value.toString()); break;
             }

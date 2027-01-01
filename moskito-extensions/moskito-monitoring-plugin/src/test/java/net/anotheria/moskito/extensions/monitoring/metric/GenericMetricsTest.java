@@ -2,11 +2,11 @@ package net.anotheria.moskito.extensions.monitoring.metric;
 
 import net.anotheria.moskito.core.stats.StatValueTypes;
 import net.anotheria.moskito.extensions.monitoring.metrics.GenericMetrics;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test for {@link GenericMetrics}
@@ -19,11 +19,11 @@ public class GenericMetricsTest {
     public void testAnonymousMetricClass() {
         int count = TestMetrics.getMetrics().size();
 
-        new TestMetrics(StatValueTypes.COUNTER, "test");
-        new TestMetrics(StatValueTypes.COUNTER, "test");
+        new TestMetrics(StatValueTypes.LEVEL, "test");
+        new TestMetrics(StatValueTypes.LEVEL, "test");
         assertEquals(count + 2, TestMetrics.getMetrics().size());
 
-        new TestMetrics(StatValueTypes.COUNTER, "test"){
+        new TestMetrics(StatValueTypes.LEVEL, "test"){
             @Override public String getCaption() {
                 return "anonymous test";
             }

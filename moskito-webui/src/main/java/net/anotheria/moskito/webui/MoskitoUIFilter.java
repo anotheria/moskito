@@ -10,20 +10,21 @@ import net.anotheria.moskito.webui.shared.api.MoskitoAPIInitializer;
 import net.anotheria.moskito.webui.util.APILookupUtility;
 import net.anotheria.moskito.webui.util.VersionUtil;
 import net.anotheria.moskito.webui.util.WebUIConfig;
-import net.anotheria.net.util.NetUtils;
 import net.anotheria.util.maven.MavenVersion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.net.InetAddress;
 import java.util.Arrays;
 import java.util.List;
 
@@ -34,6 +35,7 @@ import static net.anotheria.moskito.webui.auth.AuthConstants.LOGIN_PAGE;
  * @author lrosenberg
  *
  */
+@WebFilter(asyncSupported = true)
 public class MoskitoUIFilter extends MAFFilter{
 	
 	/**
@@ -50,7 +52,7 @@ public class MoskitoUIFilter extends MAFFilter{
 	 * Check, is given url string refers to some of authorization
 	 * pages or actions
 	 * @param url url string
-	 * @return true - url is leads to authorization pages or actions
+	 * @return true - url leads to authorization pages or actions
 	 * 		   false - no
 	 */
 	private boolean isAuthAction(String url){
@@ -108,13 +110,12 @@ public class MoskitoUIFilter extends MAFFilter{
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
 
-		if (!(request instanceof HttpServletRequest)){
+		if (!(request instanceof HttpServletRequest httpServletRequest)){
 			chain.doFilter(request, response);
 			return;
 		}
 
-		HttpServletRequest httpServletRequest = ((HttpServletRequest) request);
-		HttpServletResponse httpServletResponse = ((HttpServletResponse) response);
+        HttpServletResponse httpServletResponse = ((HttpServletResponse) response);
 
 		if(WebUIConfig.getInstance().getAuthentication().isAuthenticationEnabled()
 				&& !isAuthAction(httpServletRequest.getRequestURI())) {
@@ -126,6 +127,8 @@ public class MoskitoUIFilter extends MAFFilter{
 
 				// Reset auth cookie for cases it was corrupted (encryption key is changed or something like that)
 				Cookie authCookie = new Cookie(AuthConstants.AUTH_COOKIE_NAME, "");
+				authCookie.setHttpOnly(true);
+				authCookie.setSecure(httpServletRequest.isSecure());
 				authCookie.setMaxAge(0);
 				httpServletResponse.addCookie(authCookie);
 
@@ -157,7 +160,7 @@ public class MoskitoUIFilter extends MAFFilter{
 			config.getServletContext().setAttribute("application_maven_version", appVersion == null ? "?" : appVersion);
 			config.getServletContext().setAttribute("moskito_maven_version", moskitoVersion == null ? "?" : moskitoVersion);
 			config.getServletContext().setAttribute("moskito_version_string", (moskitoVersion == null || moskitoVersion.getVersion().length()==0)? "unknown" : moskitoVersion.getVersion());
-			String computerName = NetUtils.getComputerName();
+			String computerName = getComputerName();
 			config.getServletContext().setAttribute("servername", computerName==null ? "Unknown" : computerName);
 		}catch(Exception e){
 			log.error("init("+config+ ')', e);
@@ -192,5 +195,19 @@ public class MoskitoUIFilter extends MAFFilter{
 	protected String getDefaultActionName() {
 		return "mskDashboard";
 	}
+
+    /**
+     * Originally migrated from ano-net, since it was the only ano-net dependency migrated the call directly here.
+     * @return the hostname of the local machine, or "Unknown" if it cannot be determined.
+     */
+    private static String getComputerName(){
+        try{
+            InetAddress address = InetAddress.getLocalHost();
+            return address.getHostName();
+        }catch(Exception e){
+            log.warn("getComputerName",e);
+        }
+        return "Unknown";
+    }
 
 }

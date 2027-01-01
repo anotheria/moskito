@@ -1,6 +1,6 @@
 package net.anotheria.moskito.integration.springboot;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import net.anotheria.moskito.web.filters.AsyncSourceTldFilter;
 import net.anotheria.moskito.web.filters.DebugRequestFilter;
 import net.anotheria.moskito.web.filters.GenericMonitoringFilter;
@@ -45,7 +45,7 @@ public class MoskitoAutoConfiguration {
 
   private void startMoskitoBackend() {
     try {
-      LOGGER.info("Starting Moskito backend for remote");
+      LOGGER.info("Starting MoSKito backend for remote connections on port {}", moskitoProperties.getRemotePort());
       StartMoSKitoInspectBackendForRemote.startMoSKitoInspectBackend(moskitoProperties.getRemotePort());
     } catch (MoSKitoInspectStartException e) {
       LOGGER.error("Error while starting Moskito inspect backend", e);
@@ -69,6 +69,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new JourneyStarterFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -78,6 +79,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new AsyncSourceTldFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -87,6 +89,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new DebugRequestFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -96,6 +99,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new GenericMonitoringFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -105,6 +109,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new JourneyFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -114,6 +119,7 @@ public class MoskitoAutoConfiguration {
 //        FilterRegistrationBean registrationBean = new FilterRegistrationBean();
 //        registrationBean.setFilter(new JSTalkBackFilter());
 //        registrationBean.addUrlPatterns("/*");
+//        registrationBean.setAsyncSupported(true);
 //        return registrationBean;
 //    }
 
@@ -123,6 +129,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new MoskitoCommandFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -132,6 +139,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new SourceIpSegmentFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
@@ -141,6 +149,7 @@ public class MoskitoAutoConfiguration {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new SourceTldFilter());
     registrationBean.addUrlPatterns("/*");
+    registrationBean.setAsyncSupported(true);
     return registrationBean;
   }
 
