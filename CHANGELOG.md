@@ -2,7 +2,7 @@
 
 _Please note that there is a [previous version of the ChangeLog here](https://confluence.opensource.anotheria.net/display/MSK/Change+Log)_
 
-## 5.1.0 - unreleased
+## 5.1.0 - 2027-01-01
 
 **Security:**
 * moskito-inspect now escapes all values it writes into its pages (HTML, JavaScript, JSON, XML and URLs). Producer, stat, accumulator and threshold names can come from request data, e.g. through the default `GenericMonitoringFilter`, and were written unescaped. New EL functions `e:html`, `e:js`, `e:json` and `e:url` (taglib `http://www.moskito.org/inspect/escape`) are available for custom pages.
