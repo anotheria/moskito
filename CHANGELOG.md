@@ -2,6 +2,11 @@
 
 _Please note that there is a [previous version of the ChangeLog here](https://confluence.opensource.anotheria.net/display/MSK/Change+Log)_
 
+## 5.1.1 - unreleased
+
+**Bug fixes:**
+* moskito-inspect no longer logs an error with a stack trace at startup when the container has no `/WEB-INF/lib` or `/META-INF` directory (embedded containers, Spring Boot, unexploded wars). The moskito version is then read from the `pom.properties` in the moskito-webui jar, so it is shown instead of `unknown`. See https://github.com/anotheria/moskito/issues/116
+
 ## 5.1.0 - 2027-01-01
 
 **Security:**

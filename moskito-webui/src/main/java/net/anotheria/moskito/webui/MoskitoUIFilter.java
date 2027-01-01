@@ -159,7 +159,7 @@ public class MoskitoUIFilter extends MAFFilter{
 			MavenVersion appVersion = VersionUtil.getWebappVersion(config.getServletContext());
 			config.getServletContext().setAttribute("application_maven_version", appVersion == null ? "?" : appVersion);
 			config.getServletContext().setAttribute("moskito_maven_version", moskitoVersion == null ? "?" : moskitoVersion);
-			config.getServletContext().setAttribute("moskito_version_string", (moskitoVersion == null || moskitoVersion.getVersion().length()==0)? "unknown" : moskitoVersion.getVersion());
+			config.getServletContext().setAttribute("moskito_version_string", (moskitoVersion == null || moskitoVersion.getVersion() == null || moskitoVersion.getVersion().isEmpty()) ? "unknown" : moskitoVersion.getVersion());
 			String computerName = getComputerName();
 			config.getServletContext().setAttribute("servername", computerName==null ? "Unknown" : computerName);
 		}catch(Exception e){
